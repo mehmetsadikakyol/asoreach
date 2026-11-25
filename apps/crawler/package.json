@@ -1,0 +1,20 @@
+{
+	"name": "@asoreach/crawler",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "esbuild src/handler.ts --bundle --platform=node --target=node22 --format=esm --external:@aws-sdk/* --outfile=dist/index.mjs",
+		"typecheck": "tsc --noEmit",
+		"deploy": "npm run build && ./deploy.sh",
+		"apple-ads:session": "node scripts/apple-ads-session.mjs"
+	},
+	"dependencies": {
+		"@asoreach/shared": "*"
+	},
+	"devDependencies": {
+		"@aws-sdk/client-ssm": "^3.1177.0",
+		"@types/node": "^26.6.10",
+		"esbuild": "^0.28.2",
+		"typescript": "^5.9.3"
+	}
+}

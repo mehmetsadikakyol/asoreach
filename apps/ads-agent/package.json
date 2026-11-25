@@ -1,0 +1,22 @@
+{
+	"name": "@asoreach/ads-agent",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"appium": "APPIUM_HOME=.appium appium --port 4723",
+		"setup": "APPIUM_HOME=.appium appium driver install xcuitest",
+		"start": "node --env-file=.env --import tsx src/agent.ts",
+		"typecheck": "tsc --noEmit",
+		"service:install": "./launchd/install.sh",
+		"service:uninstall": "./launchd/uninstall.sh"
+	},
+	"dependencies": {
+		"@asoreach/shared": "*"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.10",
+		"appium": "^3.9.1",
+		"tsx": "^4.23.15",
+		"typescript": "^5.9.3"
+	}
+}

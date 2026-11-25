@@ -1,0 +1,82 @@
+import { COUNTRIES, normalizeTerm, type Country } from "@asoreach/shared";
+import type { FormEvent } from "react";
+import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
+import { flag, useCountry } from "./country";
+
+const NAV = [
+	{ to: "/keywords", label: "Keyword Research", ready: true },
+	{ to: "/tracking", label: "Keyword Tracking", ready: false },
+	{ to: "/estimates", label: "Downloads & Revenue", ready: false },
+	{ to: "/search-ads", label: "Search Ads", ready: false },
+];
+
+export default function Layout() {
+	const navigate = useNavigate();
+	const { pathname } = useLocation();
+	const [params] = useSearchParams();
+	const country = useCountry();
+	const term = pathname === "/keywords" ? (params.get("term") ?? "") : "";
+
+	const changeCountry = (next: Country) => {
+		localStorage.setItem("country", next);
+		const appMatch = pathname.match(/^\/app\/\w+\/(\d+)/);
+		if (appMatch) navigate(`/app/${next}/${appMatch[1]}`);
+		else if (params.has("term")) navigate(`${pathname}?${new URLSearchParams({ term: params.get("term") ?? "", country: next })}`);
+		else navigate(pathname);
+	};
+
+	const submit = (e: FormEvent<HTMLFormElement>) => {
+		e.preventDefault();
+		const value = normalizeTerm(String(new FormData(e.currentTarget).get("term")));
+		if (/^\d{6,}$/.test(value)) navigate(`/app/${country}/${value}`);
+		else if (value) navigate(`/keywords?${new URLSearchParams({ term: value, country })}`);
+	};
+
+	return (
+		<div className="shell">
+			<aside className="sidebar">
+				<NavLink to="/" className="logo">
+					<img src="/favicon.svg" alt="" />
+					ASOReach
+				</NavLink>
+				<nav>
+					{NAV.map((item) =>
+						item.ready ? (
+							<NavLink
+								key={item.to}
+								to={item.to}
+								className={({ isActive }) =>
+									isActive || (item.to === "/keywords" && pathname.startsWith("/app/")) ? "active" : ""
+								}
+							>
+								{item.label}
+							</NavLink>
+						) : (
+							<span key={item.to} className="soon">
+								{item.label} <small>soon</small>
+							</span>
+						),
+					)}
+				</nav>
+			</aside>
+			<div className="main">
+				<header className="topbar">
+					<form onSubmit={submit} className="searchbar">
+						<select value={country} onChange={(e) => changeCountry(e.target.value as Country)} aria-label="Country">
+							{Object.entries(COUNTRIES).map(([code, { name }]) => (
+								<option key={code} value={code}>
+									{flag(code as Country)} {name}
+								</option>
+							))}
+						</select>
+						<input key={term} name="term" defaultValue={term} placeholder="Search a keyword or App Store ID" />
+						<button type="submit">Search</button>
+					</form>
+				</header>
+				<main className="content">
+					<Outlet />
+				</main>
+			</div>
+		</div>
+	);
+}

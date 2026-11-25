@@ -1,0 +1,17 @@
+node_modules
+.env
+.dev.vars
+dist
+dist.zip
+.wrangler
+.DS_Store
+.appium
+config/*.curl
+apps/ads-agent/logs
+.playwright-mcp
+asoreach.com
+spike/**/*.json
+spike/**/*.log
+spike/**/*.html
+spike/**/*.zip
+spike/**/*.txt
