@@ -24,17 +24,17 @@ function save() {
 let lastLog = 0;
 while (state.queue.length) {
 	const prefixes = state.queue.splice(0, concurrency * 4);
-	const res = await fetch(
+	const result = await fetch(
 		`${URL_BASE}/keywords/hints-batch?${new URLSearchParams({ country: "us", concurrency: String(concurrency), prefixes: prefixes.join("\n") })}`,
-		{ headers: { "x-crawler-secret": secret } },
-	);
-	if (!res.ok) throw new Error(`lambda ${res.status}`);
-	const result = await res.json();
+		{ headers: { "x-crawler-secret": secret }, signal: AbortSignal.timeout(60_000) },
+	)
+		.then((res) => (res.ok ? res.json() : {}))
+		.catch(() => ({}));
 
 	let failed = 0;
 	for (const prefix of prefixes) {
 		const hints = result[prefix];
-		if (hints === null) {
+		if (!hints) {
 			failed++;
 			state.queue.push(prefix);
 			continue;

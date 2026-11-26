@@ -121,14 +121,18 @@ export interface ResolvedCard extends ScannedCard {
 	icon: string | null;
 }
 
+export interface AdShare {
+	seen: number;
+	top: number;
+}
+
 export interface Bidder {
 	appId: number;
 	name: string;
 	developer: string;
 	icon: string;
-	seen: number;
-	share: number;
-	bestPosition: number;
+	week: AdShare;
+	month: AdShare;
 	firstSeen: number;
 	lastSeen: number;
 }
@@ -140,6 +144,7 @@ export interface KeywordAds {
 	lastScannedAt: number | null;
 	canRefresh: boolean;
 	queuePosition: number | null;
+	scans7d: number;
 	scans30d: number;
 	latest: ResolvedCard[];
 	bidders: Bidder[];

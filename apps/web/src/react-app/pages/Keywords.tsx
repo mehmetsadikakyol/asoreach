@@ -4,7 +4,7 @@ import { useApi } from "../api";
 import { useCountry } from "../country";
 import { useKeywordAds } from "../keywordAds";
 import { Stars } from "./AppPage";
-import { AdsStatus, Bidders, WithAds } from "./KeywordAds";
+import { AdsStatus, ShareOfVoice, WithAds } from "./KeywordAds";
 
 function Score({ label, value, hint, invert }: { label: string; value: number; hint: string; invert?: boolean }) {
 	const level = invert ? 100 - value : value;
@@ -101,7 +101,7 @@ export default function Keywords() {
 						/>
 					</div>
 
-					{ads.data && <Bidders data={ads.data} country={country} />}
+					{ads.data && <ShareOfVoice data={ads.data} country={country} />}
 				</>
 			)}
 		</section>

@@ -70,11 +70,26 @@ export function WithAds<T>({
 	return <>{rows}</>;
 }
 
-export function Bidders({ data, country }: { data: KeywordAdsData; country: Country }) {
+const LOW_SAMPLE = 20;
+
+function Share({ value, scans }: { value: number; scans: number }) {
+	if (scans === 0) return <td className="muted">–</td>;
+	return (
+		<td>
+			{Math.round((value / scans) * 100)}% <span className="muted">{value}/{scans}</span>
+		</td>
+	);
+}
+
+export function ShareOfVoice({ data, country }: { data: KeywordAdsData; country: Country }) {
 	if (!data.supported) return null;
 	return (
 		<div className="card">
-			<h2>Apps bidding in the last 30 days</h2>
+			<h2>Search Ads share of voice</h2>
+			<p className="muted">
+				Share of App Store scans where the app appeared as an ad · {data.scans7d} scans in 7 days, {data.scans30d} in 30 days
+				{data.scans7d < LOW_SAMPLE && " · low sample, estimates firm up as scans accumulate"}
+			</p>
 			{data.bidders.length === 0 ? (
 				<p className="muted">{data.lastScannedAt ? "No ads seen for this keyword yet." : "Waiting for the first App Store scan."}</p>
 			) : (
@@ -82,9 +97,10 @@ export function Bidders({ data, country }: { data: KeywordAdsData; country: Coun
 					<thead>
 						<tr>
 							<th>App</th>
-							<th>Ad share</th>
-							<th>Best slot</th>
-							<th>First seen</th>
+							<th>Top slot · 7d</th>
+							<th>Any slot · 7d</th>
+							<th>Top slot · 30d</th>
+							<th>Any slot · 30d</th>
 							<th>Last seen</th>
 						</tr>
 					</thead>
@@ -101,11 +117,10 @@ export function Bidders({ data, country }: { data: KeywordAdsData; country: Coun
 										</span>
 									</Link>
 								</td>
-								<td>
-									{Math.round(b.share * 100)}% <span className="muted">({b.seen}/{data.scans30d} scans)</span>
-								</td>
-								<td>#{b.bestPosition}</td>
-								<td>{ago(b.firstSeen)}</td>
+								<Share value={b.week.top} scans={data.scans7d} />
+								<Share value={b.week.seen} scans={data.scans7d} />
+								<Share value={b.month.top} scans={data.scans30d} />
+								<Share value={b.month.seen} scans={data.scans30d} />
 								<td>{ago(b.lastSeen)}</td>
 							</tr>
 						))}

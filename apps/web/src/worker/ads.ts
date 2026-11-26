@@ -12,10 +12,12 @@ import {
 import { Hono } from "hono";
 import { searchApps } from "./crawler";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+const DAY_MS = 24 * HOUR_MS;
 const LEASE_MS = 2 * 60 * 1000;
 const REFRESH_COOLDOWN_MS = 15 * 60 * 1000;
-const BIDDER_WINDOW_MS = 30 * DAY_MS;
+const ACTIVE_WINDOW_MS = 7 * DAY_MS;
+const ACTIVE_SCAN_INTERVAL_MS = 2 * HOUR_MS;
 
 const ads = new Hono<{ Bindings: Env }>();
 
@@ -30,12 +32,13 @@ ads.post("/api/agent/claim", async (c) => {
 		`UPDATE ad_keywords SET lease_until = ?1 WHERE rowid = (
 			SELECT rowid FROM ad_keywords
 			WHERE (lease_until IS NULL OR lease_until < ?2)
-				AND (requested_at IS NOT NULL OR last_scanned_at IS NULL OR last_scanned_at < ?3)
+				AND (requested_at IS NOT NULL OR last_scanned_at IS NULL
+					OR last_scanned_at < CASE WHEN last_viewed_at > ?3 THEN ?4 ELSE ?5 END)
 			ORDER BY requested_at IS NULL, requested_at, last_scanned_at IS NOT NULL, last_scanned_at
 			LIMIT 1
 		) RETURNING term, country`,
 	)
-		.bind(now + LEASE_MS, now, now - DAY_MS)
+		.bind(now + LEASE_MS, now, now - ACTIVE_WINDOW_MS, now - ACTIVE_SCAN_INTERVAL_MS, now - DAY_MS)
 		.first<AdJob>();
 	return c.json(job);
 });
@@ -69,8 +72,10 @@ ads.post("/api/agent/results", async (c) => {
 
 interface BidderRow {
 	app_id: number;
-	seen: number;
-	best_position: number;
+	seen_week: number;
+	top_week: number;
+	seen_month: number;
+	top_month: number;
 	first_seen: number;
 	last_seen: number;
 	name: string;
@@ -122,7 +127,7 @@ ads.get("/api/keyword-ads", async (c) => {
 	const job = parseJob(c.req.query("term"), c.req.query("country") ?? "us");
 	if (!job) return c.json({ error: "term and a supported country are required" }, 400);
 	const { term, country } = job;
-	const empty: KeywordAds = { term, country, supported: false, lastScannedAt: null, canRefresh: false, queuePosition: null, scans30d: 0, latest: [], bidders: [] };
+	const empty: KeywordAds = { term, country, supported: false, lastScannedAt: null, canRefresh: false, queuePosition: null, scans7d: 0, scans30d: 0, latest: [], bidders: [] };
 	if (!AD_TRACKING_COUNTRIES.includes(country)) return c.json(empty);
 
 	const now = Date.now();
@@ -133,7 +138,8 @@ ads.get("/api/keyword-ads", async (c) => {
 		.bind(term, country, now)
 		.run();
 
-	const since = now - BIDDER_WINDOW_MS;
+	const week = now - 7 * DAY_MS;
+	const month = now - 30 * DAY_MS;
 	const [keyword, latest, scans, bidders] = await c.env.DB.batch([
 		c.env.DB.prepare(
 			`SELECT last_scanned_at, requested_at,
@@ -141,18 +147,25 @@ ads.get("/api/keyword-ads", async (c) => {
 			FROM ad_keywords k WHERE term = ? AND country = ?`,
 		).bind(term, country),
 		c.env.DB.prepare("SELECT cards FROM ad_scans WHERE term = ? AND country = ? ORDER BY scanned_at DESC LIMIT 1").bind(term, country),
-		c.env.DB.prepare("SELECT COUNT(*) AS n FROM ad_scans WHERE term = ? AND country = ? AND scanned_at > ?").bind(term, country, since),
 		c.env.DB.prepare(
-			`SELECT o.app_id, COUNT(*) AS seen, MIN(o.position) AS best_position, MIN(o.scanned_at) AS first_seen, MAX(o.scanned_at) AS last_seen,
+			"SELECT COUNT(*) AS month, SUM(scanned_at > ?1) AS week FROM ad_scans WHERE term = ?2 AND country = ?3 AND scanned_at > ?4",
+		).bind(week, term, country, month),
+		c.env.DB.prepare(
+			`SELECT o.app_id,
+				COUNT(DISTINCT CASE WHEN o.scanned_at > ?1 THEN o.scanned_at END) AS seen_week,
+				COUNT(DISTINCT CASE WHEN o.scanned_at > ?1 AND o.position = 1 THEN o.scanned_at END) AS top_week,
+				COUNT(DISTINCT o.scanned_at) AS seen_month,
+				COUNT(DISTINCT CASE WHEN o.position = 1 THEN o.scanned_at END) AS top_month,
+				MIN(o.scanned_at) AS first_seen, MAX(o.scanned_at) AS last_seen,
 				s.name, s.developer, s.icon
 			FROM ad_observations o JOIN store_apps s ON s.app_id = o.app_id AND s.country = o.country
-			WHERE o.term = ? AND o.country = ? AND o.scanned_at > ?
-			GROUP BY o.app_id ORDER BY seen DESC, last_seen DESC`,
-		).bind(term, country, since),
+			WHERE o.term = ?2 AND o.country = ?3 AND o.scanned_at > ?4
+			GROUP BY o.app_id ORDER BY seen_week DESC, seen_month DESC, last_seen DESC`,
+		).bind(week, term, country, month),
 	]);
 
 	const k = keyword.results[0] as { last_scanned_at: number | null; requested_at: number | null; queue_position: number };
-	const scans30d = (scans.results[0] as { n: number }).n;
+	const counts = scans.results[0] as { week: number | null; month: number };
 	const latestRow = latest.results[0] as { cards: string } | undefined;
 	return c.json<KeywordAds>({
 		...empty,
@@ -160,7 +173,8 @@ ads.get("/api/keyword-ads", async (c) => {
 		lastScannedAt: k.last_scanned_at,
 		canRefresh: k.requested_at === null && (k.last_scanned_at === null || k.last_scanned_at < now - REFRESH_COOLDOWN_MS),
 		queuePosition: k.requested_at === null ? null : k.queue_position,
-		scans30d,
+		scans7d: counts.week ?? 0,
+		scans30d: counts.month,
 		latest: latestRow ? JSON.parse(latestRow.cards) : [],
 		bidders: (bidders.results as BidderRow[]).map(
 			(r): Bidder => ({
@@ -168,9 +182,8 @@ ads.get("/api/keyword-ads", async (c) => {
 				name: r.name,
 				developer: r.developer,
 				icon: r.icon,
-				seen: r.seen,
-				share: scans30d ? r.seen / scans30d : 0,
-				bestPosition: r.best_position,
+				week: { seen: r.seen_week, top: r.top_week },
+				month: { seen: r.seen_month, top: r.top_month },
 				firstSeen: r.first_seen,
 				lastSeen: r.last_seen,
 			}),
