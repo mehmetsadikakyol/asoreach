@@ -1,17 +1,21 @@
 import { COUNTRIES, normalizeTerm, type Country } from "@asoreach/shared";
 import type { FormEvent } from "react";
 import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
+import { useAuth } from "./auth";
 import { flag, useCountry } from "./country";
 
 const NAV = [
+	{ to: "/", label: "My Apps", ready: true },
 	{ to: "/keywords", label: "Keyword Research", ready: true },
+	{ to: "/charts/free", label: "Top Free", ready: true },
+	{ to: "/charts/grossing", label: "Top Grossing", ready: true },
 	{ to: "/tracking", label: "Keyword Tracking", ready: false },
-	{ to: "/estimates", label: "Downloads & Revenue", ready: false },
 	{ to: "/search-ads", label: "Search Ads", ready: false },
 ];
 
 export default function Layout() {
 	const navigate = useNavigate();
+	const { user, logout } = useAuth();
 	const { pathname } = useLocation();
 	const [params] = useSearchParams();
 	const country = useCountry();
@@ -21,8 +25,7 @@ export default function Layout() {
 		localStorage.setItem("country", next);
 		const appMatch = pathname.match(/^\/app\/\w+\/(\d+)/);
 		if (appMatch) navigate(`/app/${next}/${appMatch[1]}`);
-		else if (params.has("term")) navigate(`${pathname}?${new URLSearchParams({ term: params.get("term") ?? "", country: next })}`);
-		else navigate(pathname);
+		else navigate(`${pathname}?${new URLSearchParams({ ...Object.fromEntries(params), country: next })}`);
 	};
 
 	const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -45,6 +48,7 @@ export default function Layout() {
 							<NavLink
 								key={item.to}
 								to={item.to}
+								end={item.to === "/"}
 								className={({ isActive }) =>
 									isActive || (item.to === "/keywords" && pathname.startsWith("/app/")) ? "active" : ""
 								}
@@ -58,6 +62,12 @@ export default function Layout() {
 						),
 					)}
 				</nav>
+				<div className="account">
+					<span className="muted">{user.email}</span>
+					<button className="link-button" onClick={logout}>
+						Sign out
+					</button>
+				</div>
 			</aside>
 			<div className="main">
 				<header className="topbar">

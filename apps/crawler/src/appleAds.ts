@@ -1,5 +1,5 @@
 import { GetParameterCommand, PutParameterCommand, SSMClient } from "@aws-sdk/client-ssm";
-import type { Country } from "@asoreach/shared";
+import type { Market } from "@asoreach/shared";
 
 export const SESSION_PARAMETER = "/asoreach/apple-ads-session";
 const SAVE_INTERVAL_MS = 10 * 60 * 1000;
@@ -30,7 +30,6 @@ async function load(): Promise<Session> {
 	if (session) return session;
 	const { Parameter } = await ssm.send(new GetParameterCommand({ Name: SESSION_PARAMETER, WithDecryption: true }));
 	session = JSON.parse(Parameter!.Value!) as Session;
-	savedAt = Date.now();
 	return session;
 }
 
@@ -54,7 +53,7 @@ async function absorbCookies(current: Session, res: Response) {
 	}
 }
 
-async function fetchBatch(current: Session, terms: string[], country: Country) {
+async function fetchBatch(current: Session, terms: string[], country: Market) {
 	const res = await fetch("https://app-ads.apple.com/reporting/graphql", {
 		method: "POST",
 		redirect: "manual",
@@ -88,7 +87,7 @@ async function fetchBatch(current: Session, terms: string[], country: Country) {
 	return body.data.recommendationV2.getKeywordPopularities;
 }
 
-export async function keywordPopularity(terms: string[], country: Country): Promise<Record<string, number>> {
+export async function keywordPopularity(terms: string[], country: Market): Promise<Record<string, number>> {
 	const current = await load();
 	const result: Record<string, number> = {};
 	for (let i = 0; i < terms.length; i += BATCH_SIZE) {

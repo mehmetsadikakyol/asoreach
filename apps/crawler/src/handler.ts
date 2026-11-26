@@ -1,7 +1,7 @@
-import { isCountry, type Country } from "@asoreach/shared";
+import { isMarket, type Chart, type Market } from "@asoreach/shared";
 import { adActivity } from "./adRepository";
 import { AppleAdsSessionExpired, keywordPopularity } from "./appleAds";
-import { analyzeKeyword, hintsBatch, keywordSearch, lookupApps, searchApps, searchHints } from "./apple";
+import { analyzeKeyword, chartApps, hintsBatch, keywordSearch, lookupApps, ratings, searchApps, searchHints, topCharts } from "./apple";
 
 interface FunctionUrlEvent {
 	rawPath: string;
@@ -15,9 +15,12 @@ const json = (statusCode: number, body: unknown) => ({
 	body: JSON.stringify(body),
 });
 
-const routes: Record<string, (q: Record<string, string | undefined>, country: Country) => Promise<unknown>> = {
+const routes: Record<string, (q: Record<string, string | undefined>, country: Market) => Promise<unknown>> = {
 	"/apps/search": (q, country) => searchApps(q.term ?? "", country),
 	"/apps/lookup": (q, country) => lookupApps((q.ids ?? "").split(",").map(Number), country),
+	"/apps/ratings": (q, country) => ratings((q.ids ?? "").split(",").map(Number), country),
+	"/charts": (_q, country) => topCharts(country),
+	"/charts/top": (q, country) => chartApps(country, Number(q.genre), q.chart as Chart),
 	"/keywords/search": (q, country) => keywordSearch(q.term ?? "", country),
 	"/keywords/hints": (q, country) => searchHints(q.term ?? "", country),
 	"/keywords/hints-batch": (q, country) => hintsBatch((q.prefixes ?? "").split("\n"), country, Number(q.concurrency ?? 10)),
@@ -34,7 +37,7 @@ export async function handler(event: FunctionUrlEvent) {
 
 	const q = event.queryStringParameters ?? {};
 	const country = q.country ?? "us";
-	if (!isCountry(country)) return json(400, { error: "unsupported country" });
+	if (!isMarket(country)) return json(400, { error: "unsupported country" });
 
 	try {
 		return json(200, await route(q, country));

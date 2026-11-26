@@ -4,6 +4,7 @@ import { AppStore } from "./appStore";
 const { API_URL, AGENT_SECRET, DEVICE_UDID, XCODE_TEAM_ID } = process.env as Record<string, string>;
 const IDLE_MS = 15_000;
 const RESTART_EVERY = 200;
+const SLOW_SCAN_MS = 30_000;
 const MAX_BACKOFF_MS = 5 * 60_000;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -39,10 +40,11 @@ while (true) {
 			device: DEVICE_UDID,
 			cards,
 		} satisfies AdScanResult);
-		log(`"${job.term}" ${cards.filter((c) => c.ad).length} ads, ${cards.length} cards, ${Date.now() - started}ms`, result.unresolved.length ? `unresolved: ${result.unresolved.join(", ")}` : "");
+		const elapsed = Date.now() - started;
+		log(`"${job.term}" ${cards.filter((c) => c.ad).length} ads, ${cards.length} cards, ${elapsed}ms`, result.unresolved.length ? `unresolved: ${result.unresolved.join(", ")}` : "");
 
 		backoff = 5_000;
-		if (++scanned % RESTART_EVERY === 0) await store.restart();
+		if (++scanned % RESTART_EVERY === 0 || elapsed > SLOW_SCAN_MS) await store.restart();
 	} catch (err) {
 		log("error:", (err as Error).message, `retrying in ${backoff / 1000}s`);
 		await store?.close().catch(() => {});

@@ -1,9 +1,11 @@
-import { COUNTRIES, type AppDetails, type Country } from "@asoreach/shared";
+import type { AppDetails, Market } from "@asoreach/shared";
 import { useState } from "react";
 import { useParams } from "react-router";
 import { useApi } from "../api";
-import { flag } from "../country";
+import { countryName, flag } from "../country";
 import AppAds from "./AppAds";
+import AppEstimates from "./AppEstimates";
+import TrackButton from "./TrackButton";
 
 const compact = new Intl.NumberFormat("en", { notation: "compact" });
 const date = (iso: string) => new Date(iso).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
@@ -17,7 +19,7 @@ export function Stars({ rating, count }: { rating: number; count: number }) {
 }
 
 export default function AppPage() {
-	const { country, id } = useParams() as { country: Country; id: string };
+	const { country, id } = useParams() as { country: Market; id: string };
 	const { data: app, error, loading } = useApi<AppDetails>(`/api/apps/${country}/${id}`);
 	const [device, setDevice] = useState<"iphone" | "ipad">("iphone");
 
@@ -44,12 +46,15 @@ export default function AppPage() {
 					<h1>{app.name}</h1>
 					<p className="muted">{app.developer}</p>
 					<p className="meta">
-						{flag(country)} {COUNTRIES[country].name} · {app.contentRating} · {app.bundleId}
+						{flag(country)} {countryName(country)} · {app.contentRating} · {app.bundleId}
 					</p>
 				</div>
-				<a href={app.url} target="_blank" rel="noreferrer" className="button-outline">
-					View on App Store ↗
-				</a>
+				<div className="header-actions">
+					<TrackButton country={country} appId={app.id} />
+					<a href={app.url} target="_blank" rel="noreferrer" className="button-outline">
+						View on App Store ↗
+					</a>
+				</div>
 			</div>
 
 			<div className="card stats">
@@ -61,6 +66,8 @@ export default function AppPage() {
 					</div>
 				))}
 			</div>
+
+			<AppEstimates appId={app.id} genre={app.genreId} />
 
 			<div className="card">
 				<div className="card-head">

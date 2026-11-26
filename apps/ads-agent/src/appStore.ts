@@ -4,6 +4,7 @@ import { Session } from "./webdriver";
 const APP_STORE = "com.apple.AppStore";
 const SWIPES = 1;
 const RESULTS_SETTLE_MS = 1500;
+const LAUNCH_ATTEMPTS = 10;
 
 const decode = (s: string) =>
 	s.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -32,9 +33,10 @@ export class AppStore {
 			"appium:bundleId": APP_STORE,
 			"appium:noReset": true,
 			"appium:newCommandTimeout": 0,
+			"appium:waitForIdleTimeout": 2,
 		});
 		const store = new AppStore(session);
-		await store.openSearchTab();
+		await store.restart();
 		return store;
 	}
 
@@ -45,8 +47,12 @@ export class AppStore {
 	}
 
 	private async openSearchTab() {
-		const [tab] = await this.session.find("accessibility id", "AppStore.tabBar.search");
-		await this.session.click(tab);
+		for (let attempt = 0; attempt < LAUNCH_ATTEMPTS; attempt++) {
+			const [tab] = await this.session.find("accessibility id", "AppStore.tabBar.search");
+			if (tab) return this.session.click(tab);
+			await new Promise((r) => setTimeout(r, RESULTS_SETTLE_MS));
+		}
+		throw new Error("App Store search tab not found");
 	}
 
 	async search(term: string): Promise<ScannedCard[]> {
@@ -63,6 +69,7 @@ export class AppStore {
 			}
 			if (i < SWIPES) await this.session.execute("mobile: swipe", { direction: "up" });
 		}
+		if (cards.length === 0) throw new Error(`no result cards for "${term}"`);
 		return cards;
 	}
 

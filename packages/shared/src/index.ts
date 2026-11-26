@@ -39,7 +39,7 @@ export interface AppDetails extends AppSummary {
 
 export interface KeywordSearch {
 	term: string;
-	country: Country;
+	country: Market;
 	appIds: number[];
 }
 
@@ -98,6 +98,103 @@ export interface AdActivity {
 }
 
 export const AD_TRACKING_COUNTRIES: Country[] = ["us"];
+
+export const STOREFRONTS = {
+	us: 143441,
+	cn: 143465,
+	jp: 143462,
+	gb: 143444,
+	de: 143443,
+	kr: 143466,
+	fr: 143442,
+	ca: 143455,
+	au: 143460,
+	tw: 143470,
+	br: 143503,
+	in: 143467,
+	it: 143450,
+	es: 143454,
+	mx: 143468,
+	tr: 143480,
+	id: 143476,
+	sa: 143479,
+	nl: 143452,
+	hk: 143463,
+} as const;
+
+export type Market = keyof typeof STOREFRONTS;
+
+export const isMarket = (value: string): value is Market => value in STOREFRONTS;
+
+export type Chart = "free" | "paid" | "grossing";
+
+export const isChart = (value: string): value is Chart => value === "free" || value === "paid" || value === "grossing";
+
+export const ALL_APPS_GENRE = 36;
+
+export const GENRES: Record<number, string> = {
+	36: "All Apps",
+	6000: "Business",
+	6001: "Weather",
+	6002: "Utilities",
+	6003: "Travel",
+	6004: "Sports",
+	6005: "Social Networking",
+	6006: "Reference",
+	6007: "Productivity",
+	6008: "Photo & Video",
+	6009: "News",
+	6010: "Navigation",
+	6011: "Music",
+	6012: "Lifestyle",
+	6013: "Health & Fitness",
+	6014: "Games",
+	6015: "Finance",
+	6016: "Entertainment",
+	6017: "Education",
+	6018: "Books",
+	6020: "Medical",
+	6023: "Food & Drink",
+	6024: "Shopping",
+	6026: "Developer Tools",
+	6027: "Graphics & Design",
+	7001: "Action Games",
+	7002: "Adventure Games",
+	7003: "Casual Games",
+	7004: "Board Games",
+	7005: "Card Games",
+	7006: "Casino Games",
+	7009: "Family Games",
+	7011: "Music Games",
+	7012: "Puzzle Games",
+	7013: "Racing Games",
+	7014: "Role Playing Games",
+	7015: "Simulation Games",
+	7016: "Sports Games",
+	7017: "Strategy Games",
+	7018: "Trivia Games",
+	7019: "Word Games",
+};
+
+export interface ChartRank {
+	country: Market;
+	chart: Chart;
+	genre: number;
+	rank: number;
+}
+
+export interface Estimate {
+	daily: number;
+	basis: "chart" | "ratings" | "downloads" | "below-chart";
+	countries: number;
+}
+
+export interface AppEstimates {
+	date: string | null;
+	ranks: ChartRank[];
+	downloads: Estimate | null;
+	revenue: Estimate | null;
+}
 
 export interface ScannedCard {
 	name: string;
@@ -158,13 +255,59 @@ export function popularity(hint: HintHit | null): number {
 	return Math.round(5 + 95 * Math.exp(-hintRank / 43));
 }
 
-export function difficulty(term: string, top: AppDetails[]): number {
-	if (top.length === 0) return 0;
-	const words = normalizeTerm(term).split(" ");
-	const scores = top.slice(0, 10).map((app) => {
-		const strength = Math.min(1, Math.log10(app.ratingCount + 1) / 6);
-		const name = app.name.toLowerCase();
-		return strength * (words.every((w) => name.includes(w)) ? 1 : 0.6);
-	});
-	return Math.round((100 * scores.reduce((a, b) => a + b, 0)) / 10);
+export interface ChartStanding {
+	overall: number | null;
+	category: number | null;
 }
+
+const DIFFICULTY_SLOTS = 10;
+const DAY_MS = 86_400_000;
+
+const nameMatch = (words: string[], name: string) => {
+	const tokens = name.toLowerCase().split(/[^\p{L}\p{N}]+/u);
+	const matched = words.filter((w) => tokens.some((t) => t === w || t === `${w}s` || w === `${t}s`)).length;
+	return matched === words.length ? 1 : matched > 0 ? 0.8 : 0.6;
+};
+
+const freshness = (updated: string) => {
+	const days = (Date.now() - Date.parse(updated)) / DAY_MS;
+	return days <= 90 ? 1 : days <= 365 ? 0.85 : 0.65;
+};
+
+const chartStrength = (standing: ChartStanding | undefined) => {
+	if (standing?.overall) return 1 - (standing.overall - 1) / 400;
+	if (standing?.category) return 0.7 - (standing.category - 1) / 400;
+	return 0;
+};
+
+export function difficulty(term: string, top: AppDetails[], charts: Record<number, ChartStanding>): number {
+	const words = normalizeTerm(term).split(" ");
+	const weight = (i: number) => 1 / Math.sqrt(i + 1);
+	const total = Array.from({ length: DIFFICULTY_SLOTS }, (_, i) => weight(i)).reduce((a, b) => a + b, 0);
+	const score = top.slice(0, DIFFICULTY_SLOTS).reduce((sum, app, i) => {
+		const size = Math.max(Math.min(1, Math.log10(app.ratingCount + 1) / 6), chartStrength(charts[app.id]));
+		const quality = app.ratingCount > 0 && app.rating < 3.5 ? 0.85 : 1;
+		return sum + weight(i) * size * quality * freshness(app.updated) * nameMatch(words, app.name);
+	}, 0);
+	return Math.round((100 * score) / total);
+}
+
+export interface User {
+	id: string;
+	email: string;
+	name: string | null;
+}
+
+export interface TrackedApp {
+	country: Market;
+	app: AppSummary;
+	estimates: AppEstimates;
+	trackedAt: number;
+}
+
+export const MIN_PASSWORD_LENGTH = 8;
+
+export const normalizeEmail = (value: string) => {
+	const email = value.trim().toLowerCase();
+	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "";
+};

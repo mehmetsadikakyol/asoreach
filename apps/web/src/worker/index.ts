@@ -1,30 +1,42 @@
 import {
+	ALL_APPS_GENRE,
 	difficulty,
+	GENRES,
+	isChart,
 	isCountry,
+	isMarket,
 	normalizeTerm,
 	popularity,
 	type AdActivity,
-	type AppDetails,
 	type Country,
 	type KeywordAnalysis,
 	type KeywordReport,
 } from "@asoreach/shared";
 import { Hono } from "hono";
 import ads from "./ads";
+import estimates, { chartStandings, ingestCharts } from "./estimates";
+import tracking from "./tracking";
 import { getPopularity, refreshStalePopularity } from "./popularity";
-import { adActivity, analyzeKeyword, lookupApps, searchApps } from "./crawler";
+import { appDetails } from "./apps";
+import auth, { requireUser, type AuthEnv } from "./auth";
+import { adActivity, analyzeKeyword, chartApps, searchApps } from "./crawler";
 
-const APP_TTL_MS = 6 * 60 * 60 * 1000;
 const KEYWORD_TTL_MS = 24 * 60 * 60 * 1000;
 const AD_TTL_MS = 24 * 60 * 60 * 1000;
 const SEARCH_TTL_S = 60 * 60;
+const CHART_TTL_S = 60 * 60;
+const CHARTS_CRON = "30 6 * * *";
 
-const app = new Hono<{ Bindings: Env }>();
+const PUBLIC_API = ["/api/auth/", "/api/agent/"];
+
+const app = new Hono<AuthEnv>();
 
 app.onError((err, c) => {
 	console.error(err);
 	return c.json({ error: "Data source is temporarily unavailable, please try again." }, 502);
 });
+
+app.use("/api/*", (c, next) => (PUBLIC_API.some((prefix) => c.req.path.startsWith(prefix)) ? next() : requireUser(c, next)));
 
 const countryOf = (value: string | undefined): Country | null => {
 	const country = value ?? "us";
@@ -46,25 +58,29 @@ app.get("/api/apps/search", async (c) => {
 	return res;
 });
 
+app.get("/api/charts/:chart", async (c) => {
+	const chart = c.req.param("chart");
+	const country = c.req.query("country") ?? "";
+	const genre = Number(c.req.query("genre") ?? ALL_APPS_GENRE);
+	if (!isChart(chart) || !isMarket(country) || !GENRES[genre]) return c.json({ error: "unknown chart" }, 400);
+
+	const cacheKey = new Request(`https://cache.asoreach/charts/${chart}?country=${country}&genre=${genre}`);
+	const cached = await caches.default.match(cacheKey);
+	if (cached) return cached;
+
+	const res = c.json(await chartApps(c.env, country, genre, chart));
+	res.headers.set("cache-control", `public, max-age=${CHART_TTL_S}`);
+	c.executionCtx.waitUntil(caches.default.put(cacheKey, res.clone()));
+	return res;
+});
+
 app.get("/api/apps/:country/:id", async (c) => {
-	const country = countryOf(c.req.param("country"));
+	const country = c.req.param("country");
 	const id = Number(c.req.param("id"));
-	if (!country || !Number.isInteger(id)) return c.json({ error: "invalid app" }, 400);
+	if (!isMarket(country) || !Number.isInteger(id)) return c.json({ error: "invalid app" }, 400);
 
-	const row = await c.env.DB.prepare("SELECT data, fetched_at FROM apps WHERE id = ? AND country = ?")
-		.bind(id, country)
-		.first<{ data: string; fetched_at: number }>();
-	if (row && Date.now() - row.fetched_at < APP_TTL_MS) return c.json(JSON.parse(row.data) as AppDetails);
-
-	const [details] = await lookupApps(c.env, [id], country);
-	if (!details) return c.json({ error: "app not found in this country" }, 404);
-
-	await c.env.DB.prepare(
-		"INSERT INTO apps (id, country, data, fetched_at) VALUES (?, ?, ?, ?) ON CONFLICT (id, country) DO UPDATE SET data = excluded.data, fetched_at = excluded.fetched_at",
-	)
-		.bind(id, country, JSON.stringify(details), Date.now())
-		.run();
-	return c.json(details);
+	const details = await appDetails(c.env, country, id);
+	return details ? c.json(details) : c.json({ error: "app not found in this country" }, 404);
 });
 
 app.get("/api/ads/:id", async (c) => {
@@ -109,23 +125,32 @@ app.get("/api/keywords", async (c) => {
 			.run();
 	}
 
-	const known = await getPopularity(c.env, [term, ...analysis.suggestions], country);
+	const [known, charts] = await Promise.all([
+		getPopularity(c.env, [term, ...analysis.suggestions], country),
+		chartStandings(c.env, country, analysis.top.map((app) => app.id)),
+	]);
 	const { [term]: applePopularity, ...suggestionPopularity } = known;
 	return c.json<KeywordReport>({
 		...analysis,
 		popularity: applePopularity ?? popularity(analysis.hint),
 		popularitySource: applePopularity === undefined ? "estimate" : "apple",
 		suggestionPopularity,
-		difficulty: difficulty(term, analysis.top),
+		difficulty: difficulty(term, analysis.top, charts),
 		fetchedAt,
 	});
 });
 
 app.get("/search", (c) => c.redirect(`/keywords${new URL(c.req.url).search}`, 301));
 
+app.route("/", auth);
+app.route("/", tracking);
 app.route("/", ads);
+app.route("/", estimates);
 
 export default {
 	fetch: app.fetch,
-	scheduled: async (_controller, env, ctx) => ctx.waitUntil(refreshStalePopularity(env)),
+	scheduled: async (controller, env, ctx) =>
+		ctx.waitUntil(
+			controller.cron === CHARTS_CRON ? ingestCharts(env) : refreshStalePopularity(env),
+		),
 } satisfies ExportedHandler<Env>;
