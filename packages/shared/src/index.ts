@@ -1,14 +1,3 @@
-export const COUNTRIES = {
-	us: { name: "United States", storefront: 143441 },
-	tr: { name: "Türkiye", storefront: 143480 },
-	gb: { name: "United Kingdom", storefront: 143444 },
-	de: { name: "Germany", storefront: 143443 },
-} as const;
-
-export type Country = keyof typeof COUNTRIES;
-
-export const isCountry = (value: string): value is Country => value in COUNTRIES;
-
 export interface AppSummary {
 	id: number;
 	name: string;
@@ -97,7 +86,7 @@ export interface AdActivity {
 	targeting: { age: boolean; gender: boolean; location: boolean; customerType: boolean };
 }
 
-export const AD_TRACKING_COUNTRIES: Country[] = ["us"];
+export const AD_TRACKING_COUNTRIES: Market[] = ["us"];
 
 export const STOREFRONTS = {
 	us: 143441,
@@ -120,11 +109,14 @@ export const STOREFRONTS = {
 	sa: 143479,
 	nl: 143452,
 	hk: 143463,
+	ru: 143469,
 } as const;
 
 export type Market = keyof typeof STOREFRONTS;
 
 export const isMarket = (value: string): value is Market => value in STOREFRONTS;
+
+export const MARKETS = Object.keys(STOREFRONTS) as Market[];
 
 export type Chart = "free" | "paid" | "grossing";
 
@@ -185,7 +177,7 @@ export interface ChartRank {
 
 export interface Estimate {
 	daily: number;
-	basis: "chart" | "ratings" | "downloads" | "below-chart";
+	basis: "chart" | "ratings" | "revenue" | "downloads" | "below-chart";
 	countries: number;
 }
 
@@ -196,6 +188,45 @@ export interface AppEstimates {
 	revenue: Estimate | null;
 }
 
+export interface CountryRatings {
+	country: Market;
+	total: number;
+	rating: number;
+	week: number;
+	month: number;
+}
+
+export interface DailyRatings {
+	date: string;
+	added: number;
+}
+
+export interface AppRatings {
+	since: string | null;
+	total: number;
+	week: number;
+	month: number;
+	daily: DailyRatings[];
+	countries: CountryRatings[];
+}
+
+export const MAX_SEARCH_RANK = 250;
+
+export interface TrackedKeyword {
+	term: string;
+	popularity: number | null;
+	rank: number | null;
+	change: number | null;
+	best: number | null;
+	scannedAt: string | null;
+	added: boolean;
+}
+
+export interface KeywordTracking {
+	poolSize: number;
+	keywords: TrackedKeyword[];
+}
+
 export interface ScannedCard {
 	name: string;
 	ad: boolean;
@@ -203,7 +234,7 @@ export interface ScannedCard {
 
 export interface AdJob {
 	term: string;
-	country: Country;
+	country: Market;
 }
 
 export interface AdScanResult extends AdJob {
@@ -236,7 +267,7 @@ export interface Bidder {
 
 export interface KeywordAds {
 	term: string;
-	country: Country;
+	country: Market;
 	supported: boolean;
 	lastScannedAt: number | null;
 	canRefresh: boolean;

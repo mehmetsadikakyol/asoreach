@@ -31,11 +31,11 @@ aws iam put-role-policy --role-name "$ROLE" --policy-name apple-ads-session --po
 if aws lambda get-function --region "$REGION" --function-name "$FUNCTION" >/dev/null 2>&1; then
 	aws lambda update-function-code --region "$REGION" --function-name "$FUNCTION" --zip-file fileb://dist.zip >/dev/null
 	aws lambda wait function-updated-v2 --region "$REGION" --function-name "$FUNCTION"
-	aws lambda update-function-configuration --region "$REGION" --function-name "$FUNCTION" \
+	aws lambda update-function-configuration --region "$REGION" --function-name "$FUNCTION" --timeout 120 \
 		--environment "Variables={CRAWLER_SECRET=$CRAWLER_SECRET}" >/dev/null
 else
 	aws lambda create-function --region "$REGION" --function-name "$FUNCTION" --runtime nodejs22.x \
-		--handler index.handler --zip-file fileb://dist.zip --role "$ROLE_ARN" --timeout 60 --memory-size 256 \
+		--handler index.handler --zip-file fileb://dist.zip --role "$ROLE_ARN" --timeout 120 --memory-size 256 \
 		--environment "Variables={CRAWLER_SECRET=$CRAWLER_SECRET}" >/dev/null
 	aws lambda wait function-active-v2 --region "$REGION" --function-name "$FUNCTION"
 	aws lambda create-function-url-config --region "$REGION" --function-name "$FUNCTION" --auth-type NONE >/dev/null

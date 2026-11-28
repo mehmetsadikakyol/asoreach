@@ -1,12 +1,11 @@
-import { ALL_APPS_GENRE, GENRES, isChart, isMarket, STOREFRONTS, type AppSummary, type Market } from "@asoreach/shared";
+import { ALL_APPS_GENRE, GENRES, isChart, isMarket, type AppSummary } from "@asoreach/shared";
 import { Link, Navigate, useParams, useSearchParams } from "react-router";
 import { useApi } from "../api";
-import { countryName, flag, useCountry } from "../country";
+import { countryName, flag, MARKET_OPTIONS, useCountry } from "../country";
 import { Stars } from "./AppPage";
 
 const TITLES = { free: "Top Free", paid: "Top Paid", grossing: "Top Grossing" };
 
-const MARKET_OPTIONS = (Object.keys(STOREFRONTS) as Market[]).sort((a, b) => countryName(a).localeCompare(countryName(b)));
 
 const GENRE_OPTIONS = Object.entries(GENRES)
 	.map(([id, name]) => ({ id: Number(id), name }))

@@ -829,3 +829,87 @@ a.chip:hover,
 	border-color: var(--accent);
 	color: var(--accent);
 }
+
+.ratings-stats {
+	grid-template-columns: repeat(3, minmax(0, 200px));
+	justify-content: start;
+	margin: 12px 0 16px;
+}
+
+.rating-chart {
+	margin-bottom: 16px;
+}
+
+.rating-bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 120px;
+	margin-top: 8px;
+	border-bottom: 1px solid var(--border);
+}
+
+.rating-bar {
+	position: relative;
+	flex: 1;
+	height: 100%;
+	display: flex;
+	align-items: flex-end;
+}
+
+.rating-bar span {
+	width: 100%;
+	background: var(--accent);
+	border-radius: 4px 4px 0 0;
+}
+
+.rating-bar:hover span {
+	background: #1d4ed8;
+}
+
+.rating-bar:hover::after {
+	content: attr(data-tip);
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	background: var(--text);
+	color: var(--card);
+	font-size: 12px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.rating-axis {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+	margin-top: 4px;
+}
+
+.tracking-app {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.tracking-note {
+	margin: 12px 0;
+}
+
+.delta-up {
+	color: #15803d;
+	font-weight: 600;
+}
+
+.delta-down {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.table .badge {
+	margin-left: 8px;
+}

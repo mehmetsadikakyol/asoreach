@@ -1,4 +1,4 @@
-import type { Country, KeywordAds as KeywordAdsData, ResolvedCard } from "@asoreach/shared";
+import type { Market, KeywordAds as KeywordAdsData, ResolvedCard } from "@asoreach/shared";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ago } from "../keywordAds";
@@ -28,7 +28,7 @@ export function AdsStatus({ data, refresh }: { data: KeywordAdsData; refresh: ()
 	);
 }
 
-export function AdRow({ card, country }: { card: ResolvedCard; country: Country }) {
+export function AdRow({ card, country }: { card: ResolvedCard; country: Market }) {
 	const body = (
 		<>
 			<span className="ad-tag">Ad</span>
@@ -57,7 +57,7 @@ export function WithAds<T>({
 }: {
 	organic: T[];
 	latest: ResolvedCard[];
-	country: Country;
+	country: Market;
 	render: (item: T, rank: number) => ReactNode;
 }) {
 	const rows: ReactNode[] = [];
@@ -81,7 +81,7 @@ function Share({ value, scans }: { value: number; scans: number }) {
 	);
 }
 
-export function ShareOfVoice({ data, country }: { data: KeywordAdsData; country: Country }) {
+export function ShareOfVoice({ data, country }: { data: KeywordAdsData; country: Market }) {
 	if (!data.supported) return null;
 	return (
 		<div className="card">

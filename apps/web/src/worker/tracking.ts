@@ -57,9 +57,11 @@ tracking.post("/api/tracked", async (c) => {
 });
 
 tracking.delete("/api/tracked/:country/:id", async (c) => {
-	await c.env.DB.prepare("DELETE FROM tracked_apps WHERE user_id = ? AND country = ? AND app_id = ?")
-		.bind(c.get("user").id, c.req.param("country"), Number(c.req.param("id")))
-		.run();
+	const key = [c.get("user").id, c.req.param("country"), Number(c.req.param("id"))];
+	await c.env.DB.batch([
+		c.env.DB.prepare("DELETE FROM tracked_apps WHERE user_id = ? AND country = ? AND app_id = ?").bind(...key),
+		c.env.DB.prepare("DELETE FROM tracked_keywords WHERE user_id = ? AND country = ? AND app_id = ?").bind(...key),
+	]);
 	return c.json({ ok: true });
 });
 

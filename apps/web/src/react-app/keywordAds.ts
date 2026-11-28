@@ -1,4 +1,4 @@
-import type { Country, KeywordAds } from "@asoreach/shared";
+import type { Market, KeywordAds } from "@asoreach/shared";
 import { useEffect, useState } from "react";
 
 const POLL_MS = 10_000;
@@ -11,7 +11,7 @@ export const ago = (ms: number) => {
 	return hours < 24 ? `${hours} h ago` : `${Math.round(hours / 24)} d ago`;
 };
 
-export function useKeywordAds(term: string, country: Country) {
+export function useKeywordAds(term: string, country: Market) {
 	const [data, setData] = useState<KeywordAds | null>(null);
 	const [error, setError] = useState<string | null>(null);
 	const [version, setVersion] = useState(0);

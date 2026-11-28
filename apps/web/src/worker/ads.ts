@@ -1,11 +1,11 @@
 import {
 	AD_TRACKING_COUNTRIES,
-	isCountry,
+	isMarket,
 	normalizeTerm,
 	type AdJob,
 	type AdScanResult,
 	type Bidder,
-	type Country,
+	type Market,
 	type KeywordAds,
 	type ResolvedCard,
 } from "@asoreach/shared";
@@ -83,7 +83,7 @@ interface BidderRow {
 	icon: string;
 }
 
-async function resolveCards(env: Env, country: Country, cards: AdScanResult["cards"]): Promise<ResolvedCard[]> {
+async function resolveCards(env: Env, country: Market, cards: AdScanResult["cards"]): Promise<ResolvedCard[]> {
 	if (cards.length === 0) return [];
 	const names = [...new Set(cards.map((card) => card.name))];
 	const { results } = await env.DB.prepare(
@@ -120,7 +120,7 @@ async function resolveCards(env: Env, country: Country, cards: AdScanResult["car
 
 const parseJob = (term: string | undefined, country: string | undefined) => {
 	const normalized = normalizeTerm(term ?? "");
-	return normalized && country && isCountry(country) ? { term: normalized, country } : null;
+	return normalized && country && isMarket(country) ? { term: normalized, country } : null;
 };
 
 ads.get("/api/keyword-ads", async (c) => {

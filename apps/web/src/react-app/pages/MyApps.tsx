@@ -1,12 +1,11 @@
-import { STOREFRONTS, type AppSummary, type Market, type TrackedApp } from "@asoreach/shared";
+import { type AppSummary, type Market, type TrackedApp } from "@asoreach/shared";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { useApi } from "../api";
-import { countryName, flag, useCountry } from "../country";
+import { countryName, flag, MARKET_OPTIONS, useCountry } from "../country";
 import { chartLink, downloadsRange, prioritizeUs, rankLabel, revenueRange } from "../format";
 import { setTracked } from "../tracking";
 
-const MARKETS = (Object.keys(STOREFRONTS) as Market[]).sort((a, b) => countryName(a).localeCompare(countryName(b)));
 
 export default function MyApps() {
 	const [version, setVersion] = useState(0);
@@ -111,7 +110,7 @@ function AddApp({ tracked, onAdded }: { tracked: TrackedApp[]; onAdded: () => vo
 			<h2>Add an app</h2>
 			<form onSubmit={search} className="searchbar add-app">
 				<select value={country} onChange={(e) => setCountry(e.target.value as Market)} aria-label="Country">
-					{MARKETS.map((market) => (
+					{MARKET_OPTIONS.map((market) => (
 						<option key={market} value={market}>
 							{flag(market)} {countryName(market)}
 						</option>

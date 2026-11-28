@@ -5,6 +5,7 @@ import { useApi } from "../api";
 import { countryName, flag } from "../country";
 import AppAds from "./AppAds";
 import AppEstimates from "./AppEstimates";
+import AppRatings from "./AppRatings";
 import TrackButton from "./TrackButton";
 
 const compact = new Intl.NumberFormat("en", { notation: "compact" });
@@ -68,6 +69,7 @@ export default function AppPage() {
 			</div>
 
 			<AppEstimates appId={app.id} genre={app.genreId} />
+			<AppRatings appId={app.id} />
 
 			<div className="card">
 				<div className="card-head">

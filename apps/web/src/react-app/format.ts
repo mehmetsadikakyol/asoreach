@@ -3,7 +3,7 @@ import { flag } from "./country";
 
 const DAYS_PER_MONTH = 30;
 const DOWNLOAD_BUCKETS = [1e3, 5e3, 1e4, 5e4, 1e5, 5e5, 1e6, 5e6, 1e7, 5e7, 1e8];
-const REVENUE_BUCKETS = [1e4, 1e5, 5e5, 1e6, 5e6, 1e7, 5e7, 1e8];
+const REVENUE_BUCKETS = [1e4, 5e4, 1e5, 5e5, 1e6, 5e6, 1e7, 5e7, 1e8];
 
 const CHART_NAMES = { free: "Top Free", paid: "Top Paid", grossing: "Top Grossing" };
 
@@ -18,7 +18,8 @@ export const rankLabel = (rank: ChartRank) => `${flag(rank.country)} ${CHART_NAM
 
 export function basis(estimate: Estimate) {
 	const countries = `${estimate.countries} ${estimate.countries === 1 ? "country" : "countries"}`;
-	if (estimate.basis === "ratings") return "From US ratings growth";
+	if (estimate.basis === "ratings") return `From new ratings in ${countries}`;
+	if (estimate.basis === "revenue") return "From revenue ÷ category revenue per download";
 	if (estimate.basis === "downloads") return "From downloads × category revenue per download";
 	if (estimate.basis === "below-chart") return `Not in Top Grossing 200 in ${countries}`;
 	return `From charts in ${countries}`;
@@ -29,7 +30,7 @@ function monthlyRange(estimate: Estimate | null, format: Intl.NumberFormat, buck
 	const monthly = estimate.daily * DAYS_PER_MONTH;
 	const upper = buckets.findIndex((edge) => monthly < edge);
 	if (upper === -1) return `${format.format(buckets[buckets.length - 1])}+`;
-	if (upper === 0 || estimate.basis === "below-chart") return `< ${format.format(buckets[upper])}`;
+	if (upper === 0) return `< ${format.format(buckets[upper])}`;
 	return `${format.format(buckets[upper - 1])}–${format.format(buckets[upper])}`;
 }
 

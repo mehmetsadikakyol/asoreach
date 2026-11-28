@@ -15,7 +15,10 @@
 	},
 	"vars": {
 		"CRAWLER_URL": "https://7exwovbblvvd3urbd57xikh6hq0ewvzo.lambda-url.us-east-1.on.aws",
-		"APP_URL": "https://asoreach.com"
+		"APP_URL": "https://asoreach.com",
+		"APPLE_ADS_CLIENT_ID": "SEARCHADS.82c5bca6-9edb-4652-bbd8-06670db7a45f",
+		"APPLE_ADS_KEY_ID": "c4b78754-b156-4caa-8d1a-eb6caecb8315",
+		"APPLE_ADS_ACCOUNT_ID": "89500"
 	},
 	"send_email": [{ "name": "EMAIL" }],
 	"ratelimits": [
@@ -34,7 +37,7 @@
 		}
 	],
 	"triggers": {
-		"crons": ["0 * * * *", "30 6 * * *"]
+		"crons": ["0 * * * *", "30 6 * * *", "*/20 * * * *"]
 	},
 	"routes": [
 		{ "pattern": "asoreach.com", "custom_domain": true },

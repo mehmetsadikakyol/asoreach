@@ -1,7 +1,7 @@
 import { isMarket, type Chart, type Market } from "@asoreach/shared";
 import { adActivity } from "./adRepository";
 import { AppleAdsSessionExpired, keywordPopularity } from "./appleAds";
-import { analyzeKeyword, chartApps, hintsBatch, keywordSearch, lookupApps, ratings, searchApps, searchHints, topCharts } from "./apple";
+import { analyzeKeyword, chartApps, hintsBatch, keywordSearch, lookupApps, ratings, searchApps, searchBatch, searchHints, topCharts } from "./apple";
 
 interface FunctionUrlEvent {
 	rawPath: string;
@@ -22,6 +22,7 @@ const routes: Record<string, (q: Record<string, string | undefined>, country: Ma
 	"/charts": (_q, country) => topCharts(country),
 	"/charts/top": (q, country) => chartApps(country, Number(q.genre), q.chart as Chart),
 	"/keywords/search": (q, country) => keywordSearch(q.term ?? "", country),
+	"/keywords/search-batch": (q, country) => searchBatch((q.terms ?? "").split("\n").filter(Boolean), country),
 	"/keywords/hints": (q, country) => searchHints(q.term ?? "", country),
 	"/keywords/hints-batch": (q, country) => hintsBatch((q.prefixes ?? "").split("\n"), country, Number(q.concurrency ?? 10)),
 	"/keywords/analyze": (q, country) => analyzeKeyword(q.term ?? "", country),

@@ -46,6 +46,7 @@ const CHART_CONCURRENCY = 3;
 const CHART_RETRIES = 4;
 const RETRY_BASE_MS = 2000;
 const LOOKUP_CHUNK = 150;
+const SEARCH_DELAY_MS = 1000;
 
 const storeHeaders = (country: Market) => ({ "X-Apple-Store-Front": `${STOREFRONTS[country]},29` });
 
@@ -108,6 +109,17 @@ export async function keywordSearch(term: string, country: Market): Promise<Keyw
 		storeHeaders(country),
 	);
 	return { term, country, appIds: data.pageData.bubbles.flatMap((b) => b.results.map((r) => Number(r.id))) };
+}
+
+export async function searchBatch(terms: string[], country: Market) {
+	const result: Record<string, number[] | null> = {};
+	for (const term of terms) {
+		const found = await keywordSearch(term, country).catch(() => null);
+		if (!found) break;
+		result[term] = found.appIds;
+		await new Promise((r) => setTimeout(r, SEARCH_DELAY_MS));
+	}
+	return result;
 }
 
 export async function searchHints(term: string, country: Market): Promise<string[]> {

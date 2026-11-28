@@ -69,7 +69,7 @@ export default function AppAds({ appId }: { appId: number }) {
 			<table className="table">
 				<thead>
 					<tr>
-						<th>Country</th>
+						<th>Market</th>
 						<th>Placements</th>
 						<th>Ads</th>
 						<th>First seen</th>

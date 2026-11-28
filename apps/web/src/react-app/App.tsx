@@ -4,6 +4,7 @@ import Layout from "./Layout";
 import AppPage from "./pages/AppPage";
 import Charts from "./pages/Charts";
 import Keywords from "./pages/Keywords";
+import KeywordTracking from "./pages/KeywordTracking";
 import Login from "./pages/Login";
 import MyApps from "./pages/MyApps";
 import Reset from "./pages/Reset";
@@ -31,6 +32,7 @@ export default function App() {
 					<Route path="keywords" element={<Keywords />} />
 					<Route path="app/:country/:id" element={<AppPage />} />
 					<Route path="charts/:chart" element={<Charts />} />
+					<Route path="tracking" element={<KeywordTracking />} />
 					<Route path="*" element={<Navigate to="/" replace />} />
 				</Route>
 			</Routes>

@@ -3,20 +3,21 @@ import {
 	difficulty,
 	GENRES,
 	isChart,
-	isCountry,
 	isMarket,
 	normalizeTerm,
 	popularity,
 	type AdActivity,
-	type Country,
+	type Market,
 	type KeywordAnalysis,
 	type KeywordReport,
 } from "@asoreach/shared";
 import { Hono } from "hono";
 import ads from "./ads";
-import estimates, { chartStandings, ingestCharts } from "./estimates";
+import estimates, { chartStandings, fillMissingMarkets, ingestCharts } from "./estimates";
+import ratings from "./ratings";
 import tracking from "./tracking";
-import { getPopularity, refreshStalePopularity } from "./popularity";
+import keywordTracking, { pruneKeywordHistory, scanKeywordRanks } from "./keywordTracking";
+import { addToPool, getPopularity, ingestOfficialPool, refreshStalePopularity } from "./popularity";
 import { appDetails } from "./apps";
 import auth, { requireUser, type AuthEnv } from "./auth";
 import { adActivity, analyzeKeyword, chartApps, searchApps } from "./crawler";
@@ -26,6 +27,7 @@ const AD_TTL_MS = 24 * 60 * 60 * 1000;
 const SEARCH_TTL_S = 60 * 60;
 const CHART_TTL_S = 60 * 60;
 const CHARTS_CRON = "30 6 * * *";
+const KEYWORD_SCAN_CRON = "*/20 * * * *";
 
 const PUBLIC_API = ["/api/auth/", "/api/agent/"];
 
@@ -38,9 +40,9 @@ app.onError((err, c) => {
 
 app.use("/api/*", (c, next) => (PUBLIC_API.some((prefix) => c.req.path.startsWith(prefix)) ? next() : requireUser(c, next)));
 
-const countryOf = (value: string | undefined): Country | null => {
+const countryOf = (value: string | undefined): Market | null => {
 	const country = value ?? "us";
-	return isCountry(country) ? country : null;
+	return isMarket(country) ? country : null;
 };
 
 app.get("/api/apps/search", async (c) => {
@@ -125,6 +127,7 @@ app.get("/api/keywords", async (c) => {
 			.run();
 	}
 
+	await addToPool(c.env, country, term);
 	const [known, charts] = await Promise.all([
 		getPopularity(c.env, [term, ...analysis.suggestions], country),
 		chartStandings(c.env, country, analysis.top.map((app) => app.id)),
@@ -140,17 +143,30 @@ app.get("/api/keywords", async (c) => {
 	});
 });
 
+app.post("/api/agent/keyword-pool", async (c) => {
+	if (c.req.header("x-agent-secret") !== c.env.AGENT_SECRET) return c.json({ error: "unauthorized" }, 401);
+	await ingestOfficialPool(c.env);
+	await scanKeywordRanks(c.env);
+	return c.json({ ok: true });
+});
+
 app.get("/search", (c) => c.redirect(`/keywords${new URL(c.req.url).search}`, 301));
 
 app.route("/", auth);
 app.route("/", tracking);
 app.route("/", ads);
 app.route("/", estimates);
+app.route("/", ratings);
+app.route("/", keywordTracking);
 
 export default {
 	fetch: app.fetch,
 	scheduled: async (controller, env, ctx) =>
 		ctx.waitUntil(
-			controller.cron === CHARTS_CRON ? ingestCharts(env) : refreshStalePopularity(env),
+			controller.cron === CHARTS_CRON
+				? Promise.all([ingestCharts(env), pruneKeywordHistory(env)])
+				: controller.cron === KEYWORD_SCAN_CRON
+					? scanKeywordRanks(env)
+					: Promise.all([refreshStalePopularity(env), fillMissingMarkets(env), ingestOfficialPool(env)]),
 		),
 } satisfies ExportedHandler<Env>;

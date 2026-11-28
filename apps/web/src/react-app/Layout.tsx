@@ -1,15 +1,15 @@
-import { COUNTRIES, normalizeTerm, type Country } from "@asoreach/shared";
+import { normalizeTerm, type Market } from "@asoreach/shared";
 import type { FormEvent } from "react";
 import { NavLink, Outlet, useLocation, useNavigate, useSearchParams } from "react-router";
 import { useAuth } from "./auth";
-import { flag, useCountry } from "./country";
+import { countryName, flag, MARKET_OPTIONS, useCountry } from "./country";
 
 const NAV = [
 	{ to: "/", label: "My Apps", ready: true },
 	{ to: "/keywords", label: "Keyword Research", ready: true },
 	{ to: "/charts/free", label: "Top Free", ready: true },
 	{ to: "/charts/grossing", label: "Top Grossing", ready: true },
-	{ to: "/tracking", label: "Keyword Tracking", ready: false },
+	{ to: "/tracking", label: "Keyword Tracking", ready: true },
 	{ to: "/search-ads", label: "Search Ads", ready: false },
 ];
 
@@ -21,7 +21,7 @@ export default function Layout() {
 	const country = useCountry();
 	const term = pathname === "/keywords" ? (params.get("term") ?? "") : "";
 
-	const changeCountry = (next: Country) => {
+	const changeCountry = (next: Market) => {
 		localStorage.setItem("country", next);
 		const appMatch = pathname.match(/^\/app\/\w+\/(\d+)/);
 		if (appMatch) navigate(`/app/${next}/${appMatch[1]}`);
@@ -72,10 +72,10 @@ export default function Layout() {
 			<div className="main">
 				<header className="topbar">
 					<form onSubmit={submit} className="searchbar">
-						<select value={country} onChange={(e) => changeCountry(e.target.value as Country)} aria-label="Country">
-							{Object.entries(COUNTRIES).map(([code, { name }]) => (
-								<option key={code} value={code}>
-									{flag(code as Country)} {name}
+						<select value={country} onChange={(e) => changeCountry(e.target.value as Market)} aria-label="Country">
+							{MARKET_OPTIONS.map((market) => (
+								<option key={market} value={market}>
+									{flag(market)} {countryName(market)}
 								</option>
 							))}
 						</select>

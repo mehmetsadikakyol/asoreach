@@ -1,0 +1,2203 @@
+term,official_popularity,pilot_popularity,genre
+"instagram",100,100,SOCIAL_NETWORKING
+"x",100,100,SOCIAL_NETWORKING
+"snapchat",96,97,SOCIAL_NETWORKING
+"tik tok",95,98,ENTERTAINMENT
+"facebook",95,,SOCIAL_NETWORKING
+"reddit",93,94,SOCIAL_NETWORKING
+"whatsapp",92,,SOCIAL_NETWORKING
+"youtube",91,,ENTERTAINMENT
+"vpn",90,91,PRODUCTIVITY_UTILITIES
+"telegram",90,91,SOCIAL_NETWORKING
+"chatgpt",89,92,PRODUCTIVITY_UTILITIES
+"grindr",89,,SOCIAL_NETWORKING
+"google",88,89,PRODUCTIVITY_UTILITIES
+"discord",87,,SOCIAL_NETWORKING
+"spotify",86,86,ENTERTAINMENT
+"door dash",86,88,FOOD_DRINK
+"messenger",86,86,SOCIAL_NETWORKING
+"roblox",85,86,GAMES
+"capcut",85,,PHOTO_VIDEO
+"gmail",85,86,PRODUCTIVITY_UTILITIES
+"amazon",85,85,SHOPPING
+"hinge",85,85,SOCIAL_NETWORKING
+"text now",85,86,SOCIAL_NETWORKING
+"twitter",85,86,SOCIAL_NETWORKING
+"uber",85,85,TRAVEL
+"netflix",84,84,ENTERTAINMENT
+"fortnite",84,84,GAMES
+"pinterest",84,,LIFESTYLE
+"vinted",84,84,SHOPPING
+"cash app",83,,FINANCE
+"walmart",83,,SHOPPING
+"mcdonalds app",82,,FOOD_DRINK
+"chrome",82,84,PRODUCTIVITY_UTILITIES
+"paypal",81,81,FINANCE
+"uber eats",81,81,FOOD_DRINK
+"duckduckgo",81,,PRODUCTIVITY_UTILITIES
+"gemini",81,,PRODUCTIVITY_UTILITIES
+"disney+",80,5,ENTERTAINMENT
+"venmo",80,81,FINANCE
+"claude ai",80,,PRODUCTIVITY_UTILITIES
+"shein",80,81,SHOPPING
+"whatsapp business",80,,SOCIAL_NETWORKING
+"kalshi",80,79,SPORTS
+"duolingo",79,80,EDUCATION
+"twitch",79,66,ENTERTAINMENT
+"chime",79,,FINANCE
+"doordash",79,75,FOOD_DRINK
+"minecraft",79,79,GAMES
+"pubg",79,82,GAMES
+"canva",79,80,PHOTO_VIDEO
+"google maps",79,79,PRODUCTIVITY_UTILITIES
+"grok",79,,PRODUCTIVITY_UTILITIES
+"target",79,79,SHOPPING
+"wizz",79,79,SOCIAL_NETWORKING
+"signal",79,79,SOCIAL_NETWORKING
+"zoom",79,80,SOCIAL_NETWORKING
+"microsoft authenticator",78,,BUSINESS
+"paramount+",78,,ENTERTAINMENT
+"capital one",78,,FINANCE
+"block blast",78,78,GAMES
+"call of duty",78,79,GAMES
+"chat gpt",78,62,PRODUCTIVITY_UTILITIES
+"costco",78,,SHOPPING
+"bumble",78,78,SOCIAL_NETWORKING
+"prime video",77,81,ENTERTAINMENT
+"hulu",77,77,ENTERTAINMENT
+"ticketmaster",77,78,ENTERTAINMENT
+"free fire",77,78,GAMES
+"games",77,80,GAMES
+"google photos",77,77,PHOTO_VIDEO
+"claude",77,,PRODUCTIVITY_UTILITIES
+"depop",77,,SHOPPING
+"fanduel",77,,SPORTS
+"draft kings",77,77,SPORTS
+"teams",76,81,BUSINESS
+"microsoft teams",76,,BUSINESS
+"toca boca",76,77,EDUCATION
+"peacock",76,77,ENTERTAINMENT
+"xbox",76,,ENTERTAINMENT
+"google home",76,78,ENTERTAINMENT
+"cash advance",76,,FINANCE
+"bank of america",76,77,FINANCE
+"taco bell",76,77,FOOD_DRINK
+"chick fil a app",76,79,FOOD_DRINK
+"chai",76,76,PRODUCTIVITY_UTILITIES
+"firefox",76,77,PRODUCTIVITY_UTILITIES
+"character ai",76,76,PRODUCTIVITY_UTILITIES
+"yahoo mail",76,,PRODUCTIVITY_UTILITIES
+"airbnb",76,,TRAVEL
+"uber driver app",76,77,TRAVEL
+"google drive",75,78,BUSINESS
+"amazon flex",75,75,BUSINESS
+"workday",75,75,BUSINESS
+"youtube tv",75,,ENTERTAINMENT
+"soundcloud",75,75,ENTERTAINMENT
+"chipotle",75,76,FOOD_DRINK
+"clash royale",75,,GAMES
+"waze",75,77,PRODUCTIVITY_UTILITIES
+"safari",75,,PRODUCTIVITY_UTILITIES
+"brave",75,76,PRODUCTIVITY_UTILITIES
+"xfinity",75,,PRODUCTIVITY_UTILITIES
+"whatnot",75,,SHOPPING
+"klarna",75,,SHOPPING
+"clapper",75,,SOCIAL_NETWORKING
+"amazon prime",74,,ENTERTAINMENT
+"youtube music",74,,ENTERTAINMENT
+"chase mobile®",74,5,FINANCE
+"wells fargo",74,75,FINANCE
+"subway",74,74,FOOD_DRINK
+"brawl stars",74,76,GAMES
+"chess",74,75,GAMES
+"chess.com",74,5,GAMES
+"mychart",74,76,HEALTH_FITNESS
+"jump jump vpn",74,76,PRODUCTIVITY_UTILITIES
+"proton vpn",74,75,PRODUCTIVITY_UTILITIES
+"google voice",74,74,PRODUCTIVITY_UTILITIES
+"ai chat",74,74,PRODUCTIVITY_UTILITIES
+"best buy",74,74,SHOPPING
+"giftful",74,75,SHOPPING
+"google meet",74,76,SOCIAL_NETWORKING
+"word",73,75,BUSINESS
+"tik",73,50,ENTERTAINMENT
+"audible",73,73,ENTERTAINMENT
+"cashapp",73,,FINANCE
+"chase",73,58,FINANCE
+"credit karma",73,72,FINANCE
+"burger king",73,,FOOD_DRINK
+"clash of clans",73,,GAMES
+"planet fitness",73,73,HEALTH_FITNESS
+"bible",73,75,NEW_PUBLICATION
+"google authenticator",73,77,PRODUCTIVITY_UTILITIES
+"maps",73,,PRODUCTIVITY_UTILITIES
+"apple store",73,,SHOPPING
+"walgreens",73,,SHOPPING
+"home depot",73,73,SHOPPING
+"bath and body works",73,,SHOPPING
+"facebook messenger app",73,,SOCIAL_NETWORKING
+"group me",73,74,SOCIAL_NETWORKING
+"gauth",72,,EDUCATION
+"crunchyroll",72,73,ENTERTAINMENT
+"shazam",72,73,ENTERTAINMENT
+"youtube kids",72,,ENTERTAINMENT
+"fidelity",72,72,FINANCE
+"dunkin donuts app",72,76,FOOD_DRINK
+"flo",72,,HEALTH_FITNESS
+"t-mobile",72,5,LIFESTYLE
+"go wish",72,76,LIFESTYLE
+"espn",72,,NEW_PUBLICATION
+"wattpad",72,73,NEW_PUBLICATION
+"kindle",72,,NEW_PUBLICATION
+"janitor ai",72,72,NEW_PUBLICATION
+"v2box",72,72,PRODUCTIVITY_UTILITIES
+"google chrome",72,53,PRODUCTIVITY_UTILITIES
+"verizon",72,74,PRODUCTIVITY_UTILITIES
+"1.1.1.1",72,,PRODUCTIVITY_UTILITIES
+"sephora",72,73,SHOPPING
+"cvs pharmacy",72,,SHOPPING
+"deal seek",72,,SHOPPING
+"tumblr",72,,SOCIAL_NETWORKING
+"delta airlines app",72,,TRAVEL
+"calculator",71,72,BUSINESS
+"doordash delivery driver",71,36,BUSINESS
+"okta verify",71,,BUSINESS
+"canvas",71,71,EDUCATION
+"google translate",71,72,EDUCATION
+"audiomack",71,71,ENTERTAINMENT
+"bandlab",71,72,ENTERTAINMENT
+"dave",71,,FINANCE
+"apple pay",71,,FINANCE
+"navy federal",71,,FINANCE
+"grubhub",71,71,FOOD_DRINK
+"dutch bros",71,71,FOOD_DRINK
+"geometry dash",71,,GAMES
+"mahjong",71,72,GAMES
+"candy crush",71,71,GAMES
+"game",71,40,GAMES
+"blink",71,71,LIFESTYLE
+"weather",71,71,NEW_PUBLICATION
+"find my",71,74,PRODUCTIVITY_UTILITIES
+"c.ai",71,5,PRODUCTIVITY_UTILITIES
+"vpn free iphone 2026",71,71,PRODUCTIVITY_UTILITIES
+"cai",71,42,PRODUCTIVITY_UTILITIES
+"deepseek",71,71,PRODUCTIVITY_UTILITIES
+"cvs",71,,SHOPPING
+"nike",71,71,SHOPPING
+"duet",71,,SOCIAL_NETWORKING
+"blk",71,70,SOCIAL_NETWORKING
+"google chat",70,70,BUSINESS
+"google classroom",70,52,EDUCATION
+"garageband",70,71,EDUCATION
+"widgetsmith",70,,ENTERTAINMENT
+"citi mobile app",70,71,FINANCE
+"coinbase",70,,FINANCE
+"zip",70,70,FINANCE
+"pizza hut",70,70,FOOD_DRINK
+"7 brew",70,73,FOOD_DRINK
+"dunkin",70,37,FOOD_DRINK
+"retro bowl",70,,GAMES
+"triumph",70,,GAMES
+"offline games",70,,GAMES
+"car parking",70,70,GAMES
+"toyota",70,70,LIFESTYLE
+"gowish",70,42,LIFESTYLE
+"google calendar",70,71,PRODUCTIVITY_UTILITIES
+"notes",70,,PRODUCTIVITY_UTILITIES
+"meta ai",70,70,PRODUCTIVITY_UTILITIES
+"calendar",70,71,PRODUCTIVITY_UTILITIES
+"browser",70,,PRODUCTIVITY_UTILITIES
+"fashion nova",70,70,SHOPPING
+"circle k",70,71,SHOPPING
+"wechat",70,74,SOCIAL_NETWORKING
+"yubo",70,,SOCIAL_NETWORKING
+"viber",70,70,SOCIAL_NETWORKING
+"bet365",70,69,SPORTS
+"waymo",70,71,TRAVEL
+"frontier airlines",70,,TRAVEL
+"copilot",69,70,BUSINESS
+"drive",69,,BUSINESS
+"mega",69,70,BUSINESS
+"musi",69,69,ENTERTAINMENT
+"amazon music",69,70,ENTERTAINMENT
+"scoopz",69,,ENTERTAINMENT
+"emochi",69,70,ENTERTAINMENT
+"seat geek",69,,ENTERTAINMENT
+"empower",69,70,FINANCE
+"progressive insurance",69,72,FINANCE
+"binance",69,72,FINANCE
+"daily pay",69,,FINANCE
+"sudoku",69,70,GAMES
+"color by number",69,,GAMES
+"rips by triumph",69,70,GAMES
+"clock",69,70,HEALTH_FITNESS
+"photo editor",69,69,PHOTO_VIDEO
+"free vpn",69,71,PRODUCTIVITY_UTILITIES
+"duo mobile",69,71,PRODUCTIVITY_UTILITIES
+"gmail.com",69,5,PRODUCTIVITY_UTILITIES
+"gpt",69,,PRODUCTIVITY_UTILITIES
+"google gemini",69,69,PRODUCTIVITY_UTILITIES
+"chat",69,70,PRODUCTIVITY_UTILITIES
+"super vpn",69,71,PRODUCTIVITY_UTILITIES
+"wayfair",69,69,SHOPPING
+"dhgate",69,70,SHOPPING
+"lululemon",69,69,SHOPPING
+"pure",69,69,SOCIAL_NETWORKING
+"jackd",69,69,SOCIAL_NETWORKING
+"badoo",69,70,SOCIAL_NETWORKING
+"parkmobile app",69,,TRAVEL
+"turo",69,,TRAVEL
+"dropbox",68,68,BUSINESS
+"tick tock",68,51,ENTERTAINMENT
+"vizio tv remote",68,69,ENTERTAINMENT
+"tk",68,68,ENTERTAINMENT
+"sofi",68,70,FINANCE
+"trust wallet",68,67,FINANCE
+"panera bread",68,69,FOOD_DRINK
+"clash",68,,GAMES
+"football",68,69,GAMES
+"monopoly go!",68,5,GAMES
+"angry birds",68,68,GAMES
+"avatar world",68,68,GAMES
+"game pigeon",68,68,GAMES
+"bitlife",68,,GAMES
+"episode",68,68,GAMES
+"webtoon",68,69,NEW_PUBLICATION
+"vsco",68,68,PHOTO_VIDEO
+"chatgpt 4.0 free",68,5,PRODUCTIVITY_UTILITIES
+"email",68,50,PRODUCTIVITY_UTILITIES
+"nord vpn",68,,PRODUCTIVITY_UTILITIES
+"von",68,,PRODUCTIVITY_UTILITIES
+"vbn",68,68,PRODUCTIVITY_UTILITIES
+"victoria secret",68,,SHOPPING
+"old navy",68,,SHOPPING
+"groupon",68,69,SHOPPING
+"quince",68,,SHOPPING
+"next door app",68,71,SOCIAL_NETWORKING
+"bigo live",68,,SOCIAL_NETWORKING
+"facetime",68,,SOCIAL_NETWORKING
+"my love",68,70,SOCIAL_NETWORKING
+"booking.com",68,,TRAVEL
+"guitar tuner",67,67,EDUCATION
+"vlc",67,,ENTERTAINMENT
+"fire tv",67,68,ENTERTAINMENT
+"vix",67,65,ENTERTAINMENT
+"tiktok shop",67,49,ENTERTAINMENT
+"cash advance: instant money",67,,FINANCE
+"securus",67,,FINANCE
+"brigit",67,68,FINANCE
+"western union",67,67,FINANCE
+"tradingview",67,,FINANCE
+"mcdonals",67,43,FOOD_DRINK
+"publix",67,68,FOOD_DRINK
+"wordle",67,68,GAMES
+"cod",67,50,GAMES
+"my fitness pal",67,69,HEALTH_FITNESS
+"crime radar",67,69,NEW_PUBLICATION
+"nfl",67,65,NEW_PUBLICATION
+"citizen",67,68,NEW_PUBLICATION
+"wink",67,67,PHOTO_VIDEO
+"duo",67,68,PRODUCTIVITY_UTILITIES
+"cam scanner",67,69,PRODUCTIVITY_UTILITIES
+"x vpn",67,70,PRODUCTIVITY_UTILITIES
+"meta",67,68,PRODUCTIVITY_UTILITIES
+"band",67,68,PRODUCTIVITY_UTILITIES
+"govee home",67,70,PRODUCTIVITY_UTILITIES
+"kohls app",67,,SHOPPING
+"dating",67,,SOCIAL_NETWORKING
+"betmgm",67,,SPORTS
+"disneyland",67,68,TRAVEL
+"bolt",67,,TRAVEL
+"marriott bonvoy",67,,TRAVEL
+"fedex",66,67,BUSINESS
+"business suite",66,,BUSINESS
+"amazon a to z",66,68,BUSINESS
+"paycom",66,67,BUSINESS
+"paylocity",66,66,BUSINESS
+"fox one",66,64,ENTERTAINMENT
+"dramabox",66,67,ENTERTAINMENT
+"bilibili",66,66,ENTERTAINMENT
+"youtube studio",66,,ENTERTAINMENT
+"nintendo",66,65,ENTERTAINMENT
+"ps5",66,67,ENTERTAINMENT
+"credit one",66,67,FINANCE
+"moniepoint",66,67,FINANCE
+"us bank",66,70,FINANCE
+"charles schwab",66,68,FINANCE
+"chime – mobile banking",66,,FINANCE
+"too good to go",66,68,FOOD_DRINK
+"dominos",66,,FOOD_DRINK
+"yelp",66,,FOOD_DRINK
+"buffalo wild wings",66,67,FOOD_DRINK
+"wawa",66,67,FOOD_DRINK
+"safeway",66,,FOOD_DRINK
+"heb",66,67,FOOD_DRINK
+"tropical smoothie cafe",66,,FOOD_DRINK
+"puzzle games",66,,GAMES
+"blackjack",66,66,GAMES
+"crowncoins casino",66,,GAMES
+"car games",66,68,GAMES
+"meta horizon",66,67,GAMES
+"fitbit",66,67,HEALTH_FITNESS
+"the weather channel®",66,5,NEW_PUBLICATION
+"dazz cam",66,67,PHOTO_VIDEO
+"grok bot",66,,PRODUCTIVITY_UTILITIES
+"apple watch",66,,PRODUCTIVITY_UTILITIES
+"apple support",66,,PRODUCTIVITY_UTILITIES
+"voice",66,66,PRODUCTIVITY_UTILITIES
+"find my phone",66,40,PRODUCTIVITY_UTILITIES
+"bing",66,66,PRODUCTIVITY_UTILITIES
+"epic games",66,66,PRODUCTIVITY_UTILITIES
+"1.1.1.1vpn",66,,PRODUCTIVITY_UTILITIES
+"free cash",66,68,SHOPPING
+"vinted: shop vintage clothing",66,29,SHOPPING
+"mercari",66,,SHOPPING
+"sezzle",66,67,SHOPPING
+"ford",66,66,SHOPPING
+"dealseek amazon",66,,SHOPPING
+"chispa",66,67,SOCIAL_NETWORKING
+"cantina",66,68,SOCIAL_NETWORKING
+"grinder",66,,SOCIAL_NETWORKING
+"the zoom meeting app for iphone",66,35,SOCIAL_NETWORKING
+"uber eats driver",66,68,TRAVEL
+"jetblue",66,,TRAVEL
+"fandango",65,,ENTERTAINMENT
+"firestick remote",65,68,ENTERTAINMENT
+"drawing apps",65,70,ENTERTAINMENT
+"touchtunes",65,65,ENTERTAINMENT
+"cleo",65,,FINANCE
+"discover",65,,FINANCE
+"td bank",65,65,FINANCE
+"geico mobile app",65,69,FINANCE
+"venmo: send & receive money",65,5,FINANCE
+"moneylion",65,66,FINANCE
+"current",65,,FINANCE
+"jack in the box",65,65,FOOD_DRINK
+"culvers",65,,FOOD_DRINK
+"cookie run: kingdom",65,67,GAMES
+"vita mahjong",65,65,GAMES
+"free games",65,50,GAMES
+"casino",65,,GAMES
+"basketball",65,,GAMES
+"word search",65,65,GAMES
+"words with friends",65,64,GAMES
+"calorie tracker",65,66,HEALTH_FITNESS
+"gymshark",65,,HEALTH_FITNESS
+"booksy",65,,LIFESTYLE
+"the ring doorbell",65,55,LIFESTYLE
+"the blink home monitor",65,,LIFESTYLE
+"the bible app free",65,,NEW_PUBLICATION
+"news",65,65,NEW_PUBLICATION
+"facetune",65,,PHOTO_VIDEO
+"camera",65,66,PHOTO_VIDEO
+"cap cut",65,45,PHOTO_VIDEO
+"blackmagic camera",65,67,PHOTO_VIDEO
+"tiktok studio",65,66,PHOTO_VIDEO
+"kling ai",65,,PHOTO_VIDEO
+"peachy",65,66,PHOTO_VIDEO
+"hotspot shield",65,66,PRODUCTIVITY_UTILITIES
+"getting out",65,,PRODUCTIVITY_UTILITIES
+"countdown",65,,PRODUCTIVITY_UTILITIES
+"apple carplay",65,,PRODUCTIVITY_UTILITIES
+"notion",65,65,PRODUCTIVITY_UTILITIES
+"clash mi",65,,PRODUCTIVITY_UTILITIES
+"burner",65,65,PRODUCTIVITY_UTILITIES
+"eufy",65,,PRODUCTIVITY_UTILITIES
+"truecaller",65,,PRODUCTIVITY_UTILITIES
+"my verizon",65,56,PRODUCTIVITY_UTILITIES
+"movie box",65,65,PRODUCTIVITY_UTILITIES
+"gmail.com email app",65,5,PRODUCTIVITY_UTILITIES
+"чат gpt",65,31,PRODUCTIVITY_UTILITIES
+"craigslist",65,,SHOPPING
+"carvana",65,,SHOPPING
+"goat",65,65,SHOPPING
+"hobby lobby",65,65,SHOPPING
+"gamestop",65,66,SHOPPING
+"bluesky",65,,SOCIAL_NETWORKING
+"monkey",65,68,SOCIAL_NETWORKING
+"down",65,64,SOCIAL_NETWORKING
+"espn fantasy",65,,SPORTS
+"betr",65,,SPORTS
+"didi",65,,TRAVEL
+"gas buddy",65,,TRAVEL
+"vrbo",65,65,TRAVEL
+"flightradar24",65,,TRAVEL
+"open table",65,65,TRAVEL
+"pdf",64,65,BUSINESS
+"adobe",64,64,BUSINESS
+"workforce",64,64,BUSINESS
+"classdojo",64,,EDUCATION
+"classroom",64,,EDUCATION
+"eventbrite",64,,ENTERTAINMENT
+"lg thinq",64,,ENTERTAINMENT
+"vizio",64,65,ENTERTAINMENT
+"cinemark",64,,ENTERTAINMENT
+"xfinity stream",64,,ENTERTAINMENT
+"grant cash advance",64,,FINANCE
+"whataburger app",64,,FOOD_DRINK
+"cava",64,65,FOOD_DRINK
+"dairy queen",64,,FOOD_DRINK
+"toast",64,64,FOOD_DRINK
+"chick-fli-a",64,5,FOOD_DRINK
+"plants vs. zombies",64,5,GAMES
+"lavish luck casino",64,,GAMES
+"cooking games",64,65,GAMES
+"casino real money",64,,GAMES
+"charades",64,50,GAMES
+"flow",64,,HEALTH_FITNESS
+"crunch fitness",64,66,HEALTH_FITNESS
+"kaiser permanente",64,67,HEALTH_FITNESS
+"myq",64,69,LIFESTYLE
+"wyze cam app",64,68,LIFESTYLE
+"goodreads",64,65,NEW_PUBLICATION
+"bible chat",64,64,NEW_PUBLICATION
+"faceapp",64,,PHOTO_VIDEO
+"video editor",64,65,PHOTO_VIDEO
+"cupcut",64,45,PHOTO_VIDEO
+"ai photo generator",64,,PHOTO_VIDEO
+"codex",64,63,PRODUCTIVITY_UTILITIES
+"goodnotes",64,67,PRODUCTIVITY_UTILITIES
+"notebook lm",64,,PRODUCTIVITY_UTILITIES
+"github",64,64,PRODUCTIVITY_UTILITIES
+"the brave browser",64,,PRODUCTIVITY_UTILITIES
+"jamp jamp vpn",64,54,PRODUCTIVITY_UTILITIES
+"duck duck go browser",64,,PRODUCTIVITY_UTILITIES
+"clean up iphone",64,,PRODUCTIVITY_UTILITIES
+"yahoo",64,,PRODUCTIVITY_UTILITIES
+"crome",64,,PRODUCTIVITY_UTILITIES
+"vpn-super unlimited",64,5,PRODUCTIVITY_UTILITIES
+"v2ray",64,64,PRODUCTIVITY_UTILITIES
+"cloud",64,,PRODUCTIVITY_UTILITIES
+"seekee",64,,PRODUCTIVITY_UTILITIES
+"petsmart",64,,SHOPPING
+"american eagle",64,,SHOPPING
+"ford pass",64,65,SHOPPING
+"chewy",64,65,SHOPPING
+"uniqlo",64,,SHOPPING
+"vk",64,54,SOCIAL_NETWORKING
+"bereal",64,,SOCIAL_NETWORKING
+"volaris",64,64,TRAVEL
+"zip recruiter",63,63,BUSINESS
+"pdf converter",63,62,BUSINESS
+"noise app",63,,BUSINESS
+"clever",63,64,EDUCATION
+"dazn",63,64,ENTERTAINMENT
+"peacock tv: stream tv & movies",63,5,ENTERTAINMENT
+"stub hub",63,66,ENTERTAINMENT
+"wallpapers",63,,ENTERTAINMENT
+"wells fargo mobile®",63,5,FINANCE
+"geico",63,21,FINANCE
+"visible",63,63,FINANCE
+"vanguard",63,,FINANCE
+"sendwave",63,64,FINANCE
+"food",63,65,FOOD_DRINK
+"nothing bundt cakes",63,,FOOD_DRINK
+"courtside",63,,GAMES
+"stumble guys",63,63,GAMES
+"fifa",63,65,GAMES
+"cat games",63,,GAMES
+"t-mobile life app",63,5,LIFESTYLE
+"wyze",63,43,LIFESTYLE
+"fox sports",63,60,NEW_PUBLICATION
+"fox news",63,63,NEW_PUBLICATION
+"nfhs network",63,65,NEW_PUBLICATION
+"ai video generator",63,,PHOTO_VIDEO
+"higgsfield ai",63,63,PHOTO_VIDEO
+"grok ai",63,,PRODUCTIVITY_UTILITIES
+"digilink",63,,PRODUCTIVITY_UTILITIES
+"surfshark",63,64,PRODUCTIVITY_UTILITIES
+"canon print",63,64,PRODUCTIVITY_UTILITIES
+"duck",63,,PRODUCTIVITY_UTILITIES
+"widgetable",63,,PRODUCTIVITY_UTILITIES
+"iscreen",63,64,PRODUCTIVITY_UTILITIES
+"nordstrom rack",63,,SHOPPING
+"cargurus",63,,SHOPPING
+"mercado libre",63,,SHOPPING
+"nordstrom",63,,SHOPPING
+"fabletics",63,,SHOPPING
+"footlocker",63,64,SHOPPING
+"capital one shopping",63,,SHOPPING
+"coach",63,,SHOPPING
+"garage",63,64,SHOPPING
+"bigo",63,,SOCIAL_NETWORKING
+"battle.net",63,5,SOCIAL_NETWORKING
+"novig",63,63,SPORTS
+"carnival hub cruise app",63,64,TRAVEL
+"spot hero",63,66,TRAVEL
+"breeze airways",63,63,TRAVEL
+"disney world",63,63,TRAVEL
+"company portal",62,,BUSINESS
+"door dash dasher app",62,40,BUSINESS
+"epic",62,63,EDUCATION
+"dice",62,,ENTERTAINMENT
+"tickpick",62,62,ENTERTAINMENT
+"metronome",62,64,ENTERTAINMENT
+"plex",62,63,ENTERTAINMENT
+"coverstar",62,,ENTERTAINMENT
+"tiktok lite",62,63,ENTERTAINMENT
+"coloring games",62,,ENTERTAINMENT
+"quinn",62,,ENTERTAINMENT
+"varo",62,63,FINANCE
+"borrow money instantly",62,,FINANCE
+"moneygram",62,63,FINANCE
+"truist bank",62,65,FINANCE
+"bybit",62,,FINANCE
+"webull",62,63,FINANCE
+"metatrader 5",62,66,FINANCE
+"daves hot chicken",62,,FOOD_DRINK
+"chilis",62,,FOOD_DRINK
+"grubhub for drivers",62,63,FOOD_DRINK
+"block out",62,62,GAMES
+"wordscapes",62,63,GAMES
+"stardew valley",62,,GAMES
+"coin master",62,,GAMES
+"crossword",62,,GAMES
+"bus",62,67,GAMES
+"dragon ball",62,63,GAMES
+"word games",62,63,GAMES
+"bus rush fever!",62,5,GAMES
+"good rx",62,66,HEALTH_FITNESS
+"cronometer",62,,HEALTH_FITNESS
+"blue cross blue shield",62,,HEALTH_FITNESS
+"white noise",62,,HEALTH_FITNESS
+"calm",62,61,HEALTH_FITNESS
+"myq garage & access control",62,5,LIFESTYLE
+"vivint",62,63,LIFESTYLE
+"espn +",62,,NEW_PUBLICATION
+"game changer",62,64,NEW_PUBLICATION
+"cricket",62,62,NEW_PUBLICATION
+"collectr",62,61,NEW_PUBLICATION
+"new york times",62,68,NEW_PUBLICATION
+"barnes & noble",62,5,NEW_PUBLICATION
+"geaux vote",62,35,NEW_PUBLICATION
+"collage",62,63,PHOTO_VIDEO
+"citrus",62,62,PHOTO_VIDEO
+"mapquest",62,,PRODUCTIVITY_UTILITIES
+"compass",62,,PRODUCTIVITY_UTILITIES
+"notability",62,,PRODUCTIVITY_UTILITIES
+"adobe scan",62,62,PRODUCTIVITY_UTILITIES
+"my spectrum",62,63,PRODUCTIVITY_UTILITIES
+"wasticker",62,62,PRODUCTIVITY_UTILITIES
+"wireguard",62,62,PRODUCTIVITY_UTILITIES
+"fonts",62,64,PRODUCTIVITY_UTILITIES
+"voice recorder",62,62,PRODUCTIVITY_UTILITIES
+"scanner",62,,PRODUCTIVITY_UTILITIES
+"vpn free",62,51,PRODUCTIVITY_UTILITIES
+"vidmate",62,63,PRODUCTIVITY_UTILITIES
+"voice memo",62,63,PRODUCTIVITY_UTILITIES
+"govee",62,52,PRODUCTIVITY_UTILITIES
+"vpn super",62,46,PRODUCTIVITY_UTILITIES
+"bambu handy",62,63,PRODUCTIVITY_UTILITIES
+"four | buy now, pay later",62,5,SHOPPING
+"belk",62,,SHOPPING
+"groupme",62,36,SOCIAL_NETWORKING
+"nicegram",62,61,SOCIAL_NETWORKING
+"paybyphone",62,65,TRAVEL
+"frontier",62,,TRAVEL
+"microsoft 365",61,,BUSINESS
+"usps mobile®",61,5,BUSINESS
+"webex",61,62,BUSINESS
+"paychex flex",61,64,BUSINESS
+"sideshift",61,62,BUSINESS
+"clipboard",61,61,BUSINESS
+"hot schedules",61,63,BUSINESS
+"veho driver",61,65,BUSINESS
+"gizmo",61,62,EDUCATION
+"abc mouse",61,,EDUCATION
+"airbuds",61,62,ENTERTAINMENT
+"gametime",61,62,ENTERTAINMENT
+"anime",61,62,ENTERTAINMENT
+"bose",61,,ENTERTAINMENT
+"google tv",61,61,ENTERTAINMENT
+"gusto",61,,FINANCE
+"wave",61,61,FINANCE
+"money",61,63,FINANCE
+"crypto.com",61,5,FINANCE
+"banreservas",61,62,FINANCE
+"crumbl cookies",61,64,FOOD_DRINK
+"chipolte app",61,28,FOOD_DRINK
+"foodpanda",61,62,FOOD_DRINK
+"firehouse subs",61,62,FOOD_DRINK
+"golf",61,61,GAMES
+"bingo",61,61,GAMES
+"color",61,,GAMES
+"jackpot go",61,62,GAMES
+"fruit ninja",61,,GAMES
+"codm",61,42,GAMES
+"crossy road",61,,GAMES
+"my chart",61,37,HEALTH_FITNESS
+"la fitness",61,,HEALTH_FITNESS
+"classpass",61,,HEALTH_FITNESS
+"costar",61,,LIFESTYLE
+"ngl",61,62,LIFESTYLE
+"jeep",61,,LIFESTYLE
+"christmas list",61,62,LIFESTYLE
+"scroll the bible",61,,NEW_PUBLICATION
+"amazon kindle",61,29,NEW_PUBLICATION
+"news break",61,62,NEW_PUBLICATION
+"team snap",61,63,NEW_PUBLICATION
+"weather bug",61,62,NEW_PUBLICATION
+"janitor",61,62,NEW_PUBLICATION
+"airbrush",61,,PHOTO_VIDEO
+"vn",61,65,PHOTO_VIDEO
+"free prints",61,63,PHOTO_VIDEO
+"video lite",61,61,PHOTO_VIDEO
+"carplay",61,65,PRODUCTIVITY_UTILITIES
+"flashlight",61,,PRODUCTIVITY_UTILITIES
+"auto clicker",61,61,PRODUCTIVITY_UTILITIES
+"vpnify",61,62,PRODUCTIVITY_UTILITIES
+"waze navigation & live traffic",61,5,PRODUCTIVITY_UTILITIES
+"genius scan",61,,PRODUCTIVITY_UTILITIES
+"aol email",61,,PRODUCTIVITY_UTILITIES
+"getcontact",61,,PRODUCTIVITY_UTILITIES
+"vpn cat",61,46,PRODUCTIVITY_UTILITIES
+"walgreens photo print",61,,SHOPPING
+"carmax",61,62,SHOPPING
+"vented app",61,62,SHOPPING
+"petco",61,,SHOPPING
+"food lion",61,62,SHOPPING
+"four",61,61,SHOPPING
+"tjmaxx",61,62,SHOPPING
+"five below",61,63,SHOPPING
+"yahoo fantasy",61,,SPORTS
+"u-haul",61,5,TRAVEL
+"veo",61,,TRAVEL
+"my disney experience",61,64,TRAVEL
+"british airways",61,61,TRAVEL
+"gta v",61,62,GAMES
+"usps",60,53,BUSINESS
+"meta business suite",60,49,BUSINESS
+"downloader",60,61,BUSINESS
+"workjam",60,61,BUSINESS
+"class dojo",60,,EDUCATION
+"skyward",60,61,EDUCATION
+"dmv",60,61,EDUCATION
+"brain games",60,,EDUCATION
+"baby games",60,61,EDUCATION
+"garage band",60,32,EDUCATION
+"fox",60,58,ENTERTAINMENT
+"douyin抖音",60,60,ENTERTAINMENT
+"nowthatstv",60,62,ENTERTAINMENT
+"hulu + disney",60,5,ENTERTAINMENT
+"audio books",60,62,ENTERTAINMENT
+"amazon alexa app",60,22,ENTERTAINMENT
+"jbl headphones",60,,ENTERTAINMENT
+"bilt",60,60,FINANCE
+"支付宝",60,24,FINANCE
+"money borrowing",60,64,FINANCE
+"float me",60,,FINANCE
+"chand",60,59,FINANCE
+"credit genie",60,60,FINANCE
+"budget app",60,62,FINANCE
+"equifax",60,,FINANCE
+"concora credit",60,61,FINANCE
+"bofa bank of america",60,45,FINANCE
+"trading view",60,,FINANCE
+"smoothie king",60,60,FOOD_DRINK
+"the cheesecake factory",60,,FOOD_DRINK
+"glovo",60,61,FOOD_DRINK
+"five guys",60,,FOOD_DRINK
+"chik fil a",60,,FOOD_DRINK
+"chick fil a",60,5,FOOD_DRINK
+"fnaf",60,61,GAMES
+"mortal kombat",60,60,GAMES
+"blood strike",60,60,GAMES
+"balatro",60,,GAMES
+"fliff",60,,GAMES
+"cat",60,61,GAMES
+"merge games",60,,GAMES
+"tom",60,61,GAMES
+"call",60,64,GAMES
+"truck simulator",60,,GAMES
+"wavelength",60,60,GAMES
+"trivia",60,,GAMES
+"menufit",60,,HEALTH_FITNESS
+"hallow",60,63,HEALTH_FITNESS
+"rent cafe",60,,LIFESTYLE
+"redfin",60,61,LIFESTYLE
+"great clips",60,61,LIFESTYLE
+"cbs sports",60,60,NEW_PUBLICATION
+"clubhouse",60,62,NEW_PUBLICATION
+"collage maker free",60,61,PHOTO_VIDEO
+"capcut-video editor",60,,PHOTO_VIDEO
+"vn video editor",60,35,PHOTO_VIDEO
+"black hole",60,,PHOTO_VIDEO
+"pixverse ai",60,,PHOTO_VIDEO
+"claude duet",60,,PRODUCTIVITY_UTILITIES
+"cat vpn",60,,PRODUCTIVITY_UTILITIES
+"cartv",60,,PRODUCTIVITY_UTILITIES
+"facemoji",60,,PRODUCTIVITY_UTILITIES
+"brick",60,,PRODUCTIVITY_UTILITIES
+"gemini ai",60,,PRODUCTIVITY_UTILITIES
+"duck duck go",60,,PRODUCTIVITY_UTILITIES
+"turbo vpn",60,,PRODUCTIVITY_UTILITIES
+"team reach",60,62,PRODUCTIVITY_UTILITIES
+"fusvob vpn",60,60,PRODUCTIVITY_UTILITIES
+"kia access",60,61,SHOPPING
+"depop | buy & sell clothing",60,,SHOPPING
+"my chevrolet mobile app",60,64,SHOPPING
+"target.com",60,5,SHOPPING
+"pura diffuser",60,63,SHOPPING
+"giftster",60,61,SHOPPING
+"bumble bff",60,61,SOCIAL_NETWORKING
+"plenty of fish",60,43,SOCIAL_NETWORKING
+"boss revolution",60,,SOCIAL_NETWORKING
+"bumpy",60,60,SOCIAL_NETWORKING
+"hotels.com",60,5,TRAVEL
+"trip.com",60,,TRAVEL
+"clear",60,,TRAVEL
+"flight aware",60,,TRAVEL
+"camp flog gnaw carnival",60,36,ENTERTAINMENT
+"adobe acrobat reader: edit pdf",59,61,BUSINESS
+"metro t-mobile app",59,5,BUSINESS
+"numbers",59,61,BUSINESS
+"isolved",59,60,BUSINESS
+"common app",59,,EDUCATION
+"blackboard",59,59,EDUCATION
+"abc",59,,EDUCATION
+"cdl prep",59,,EDUCATION
+"weverse",59,,EDUCATION
+"toddler games for free",59,59,EDUCATION
+"emulator",59,60,ENTERTAINMENT
+"brightwheel",59,60,ENTERTAINMENT
+"dailymotion",59,,ENTERTAINMENT
+"amazon fire tv remote",59,55,ENTERTAINMENT
+"chargepoint",59,61,ENTERTAINMENT
+"bkash",59,,FINANCE
+"citi",59,41,FINANCE
+"bank",59,62,FINANCE
+"loan",59,,FINANCE
+"greenlight",59,59,FINANCE
+"think or swim",59,60,FINANCE
+"boa",59,33,FINANCE
+"yahoo finance",59,,FINANCE
+"caseys app",59,,FOOD_DRINK
+"bojangles",59,59,FOOD_DRINK
+"carls jr",59,59,FOOD_DRINK
+"total wine & more",59,5,FOOD_DRINK
+"vons",59,60,FOOD_DRINK
+"cracker barrel",59,,FOOD_DRINK
+"chicken salad chick",59,59,FOOD_DRINK
+"happy wheels",59,59,GAMES
+"naruto",59,,GAMES
+"baseball 9",59,,GAMES
+"baseball",59,,GAMES
+"golden nugget casino",59,60,GAMES
+"block",59,63,GAMES
+"mario kart",59,,GAMES
+"happy color",59,59,GAMES
+"cooking",59,61,GAMES
+"backgammon",59,59,GAMES
+"driving games",59,,GAMES
+"bally bet",59,59,GAMES
+"call of duty: warzone",59,64,GAMES
+"gleaming slots",59,59,GAMES
+"ufc",59,58,GAMES
+"ladder fitness",59,,HEALTH_FITNESS
+"biolife plasma",59,60,HEALTH_FITNESS
+"cal ai",59,61,HEALTH_FITNESS
+"workout",59,61,HEALTH_FITNESS
+"care.com",59,,LIFESTYLE
+"fotmob",59,60,NEW_PUBLICATION
+"flashscore",59,,NEW_PUBLICATION
+"sofascore",59,60,NEW_PUBLICATION
+"church center",59,,NEW_PUBLICATION
+"ground news",59,60,NEW_PUBLICATION
+"fable",59,,NEW_PUBLICATION
+"beauty plus",59,,PHOTO_VIDEO
+"body editor",59,60,PHOTO_VIDEO
+"triller",59,,PHOTO_VIDEO
+"flipaclip",59,,PHOTO_VIDEO
+"video downloader",59,60,PHOTO_VIDEO
+"amazon photo",59,64,PHOTO_VIDEO
+"grokbot",59,,PRODUCTIVITY_UTILITIES
+"cloaked",59,60,PRODUCTIVITY_UTILITIES
+"mtn app",59,62,PRODUCTIVITY_UTILITIES
+"wash connect",59,60,PRODUCTIVITY_UTILITIES
+"uc browser",59,62,PRODUCTIVITY_UTILITIES
+"free yuka app",59,,PRODUCTIVITY_UTILITIES
+"butterflymx",59,,PRODUCTIVITY_UTILITIES
+"control remoto universal",59,63,PRODUCTIVITY_UTILITIES
+"camscanner",59,46,PRODUCTIVITY_UTILITIES
+"cardcosmic",59,60,PRODUCTIVITY_UTILITIES
+"百度网盘",59,59,PRODUCTIVITY_UTILITIES
+"tcl remote",59,60,PRODUCTIVITY_UTILITIES
+"color widgets",59,,PRODUCTIVITY_UTILITIES
+"surge",59,58,PRODUCTIVITY_UTILITIES
+"carfax",59,,SHOPPING
+"nespresso",59,60,SHOPPING
+"costco.com",59,,SHOPPING
+"savana",59,,SHOPPING
+"buy now pay later",59,,SHOPPING
+"valid",59,60,SOCIAL_NETWORKING
+"wooplus",59,59,SOCIAL_NETWORKING
+"video chat",59,60,SOCIAL_NETWORKING
+"wasap",59,43,SOCIAL_NETWORKING
+"connect network",59,59,SOCIAL_NETWORKING
+"coffee meets bagel",59,61,SOCIAL_NETWORKING
+"wasap bussines",59,49,SOCIAL_NETWORKING
+"friendly",59,,SOCIAL_NETWORKING
+"skyscanner",59,60,TRAVEL
+"jet blue airlines",59,,TRAVEL
+"flight tracker",59,,TRAVEL
+"flighty",59,,TRAVEL
+"public storage",58,58,BUSINESS
+"metro",58,62,BUSINESS
+"salesforce",58,59,BUSINESS
+"vip access",58,60,BUSINESS
+"zipline",58,59,BUSINESS
+"curri driver",58,,BUSINESS
+"verizon business",58,59,BUSINESS
+"student vue",58,60,EDUCATION
+"dmv practice test",58,60,EDUCATION
+"guitar",58,60,EDUCATION
+"bluey",58,,EDUCATION
+"intolive",58,60,ENTERTAINMENT
+"cbs",58,57,ENTERTAINMENT
+"imdb",58,59,ENTERTAINMENT
+"kindroid",58,,ENTERTAINMENT
+"bose connect",58,,ENTERTAINMENT
+"empower driver",58,59,FINANCE
+"monarch money",58,61,FINANCE
+"first bank",58,59,FINANCE
+"mercado pago",58,,FINANCE
+"care credit",58,,FINANCE
+"caixa tem",58,58,FINANCE
+"crypto",58,59,FINANCE
+"felix pago",58,59,FINANCE
+"canes",58,33,FOOD_DRINK
+"waffle house",58,59,FOOD_DRINK
+"wegmans app",58,59,FOOD_DRINK
+"beli",58,58,FOOD_DRINK
+"hill climb racing",58,61,GAMES
+"checkers",58,,GAMES
+"brain puzzle",58,,GAMES
+"tycoon",58,58,GAMES
+"draftkings casino",58,34,GAMES
+"dream league",58,,GAMES
+"crossword puzzle free",58,,GAMES
+"farming simulator",58,61,GAMES
+"survival games",58,58,GAMES
+"dress up games",58,,GAMES
+"games for girls",58,48,GAMES
+"sky",58,58,GAMES
+"cooking fever",58,58,GAMES
+"halloween games",58,41,GAMES
+"bus simulator",58,58,GAMES
+"girl games",58,60,GAMES
+"brawlhalla",58,58,GAMES
+"4x4 mania",58,53,GAMES
+"nike run club app",58,60,HEALTH_FITNESS
+"blood pressure app free",58,60,HEALTH_FITNESS
+"labcorp",58,,HEALTH_FITNESS
+"baby tracker",58,59,HEALTH_FITNESS
+"contraction timer",58,59,HEALTH_FITNESS
+"zocdoc",58,59,HEALTH_FITNESS
+"pulse point",58,58,HEALTH_FITNESS
+"crunch",58,35,HEALTH_FITNESS
+"door",58,59,LIFESTYLE
+"365",58,59,NEW_PUBLICATION
+"cnn",58,,NEW_PUBLICATION
+"manga",58,,NEW_PUBLICATION
+"west",58,57,PHOTO_VIDEO
+"b612",58,,PHOTO_VIDEO
+"skylight",58,59,PHOTO_VIDEO
+"canva: design, photo & video",58,5,PHOTO_VIDEO
+"photo vault",58,59,PHOTO_VIDEO
+"cricut design space",58,63,PRODUCTIVITY_UTILITIES
+"voice changer",58,59,PRODUCTIVITY_UTILITIES
+"ad blocker",58,60,PRODUCTIVITY_UTILITIES
+"chat got",58,5,PRODUCTIVITY_UTILITIES
+"pdf scanner",58,59,PRODUCTIVITY_UTILITIES
+"gps",58,,PRODUCTIVITY_UTILITIES
+"love8",58,59,PRODUCTIVITY_UTILITIES
+"sony headphones connect",58,62,PRODUCTIVITY_UTILITIES
+"bitwarden",58,,PRODUCTIVITY_UTILITIES
+"hotmail.com",58,5,PRODUCTIVITY_UTILITIES
+"car tv",58,45,PRODUCTIVITY_UTILITIES
+"copart",58,59,SHOPPING
+"vinted: shop & sell pre-loved",58,5,SHOPPING
+"mercedes benz app",58,,SHOPPING
+"cars",58,,SHOPPING
+"my bmw",58,60,SHOPPING
+"dollar general",58,,SHOPPING
+"wildberries",58,,SHOPPING
+"babylist",58,58,SHOPPING
+"mango",58,,SHOPPING
+"bass pro shops",58,59,SHOPPING
+"vans",58,58,SHOPPING
+"truth social",58,57,SOCIAL_NETWORKING
+"live 360",58,,SOCIAL_NETWORKING
+"caesars sportsbook",58,,SPORTS
+"epic pass",58,58,SPORTS
+"chevron",58,59,TRAVEL
+"turkish airlines",58,,TRAVEL
+"booking",58,,TRAVEL
+"princess cruises",58,58,TRAVEL
+"ncl cruise line",58,,TRAVEL
+"norwegian cruise line mobile app",58,,TRAVEL
+"clear +",58,,TRAVEL
+"wallpics",58,,ENTERTAINMENT
+"animal jam",58,55,GAMES
+"the chosen",58,,ENTERTAINMENT
+"coc",58,32,GAMES
+"concur",57,45,BUSINESS
+"level tool",57,,BUSINESS
+"connecteam",57,58,BUSINESS
+"planning center",57,57,BUSINESS
+"night owl",57,59,BUSINESS
+"parentvue",57,,EDUCATION
+"classlink",57,,EDUCATION
+"language learning",57,,EDUCATION
+"student square",57,57,EDUCATION
+"viggle ai",57,58,ENTERTAINMENT
+"viki",57,,ENTERTAINMENT
+"philo",57,,ENTERTAINMENT
+"ventra chicago",57,61,ENTERTAINMENT
+"likee",57,,ENTERTAINMENT
+"vlc players",57,30,ENTERTAINMENT
+"florida lottery",57,,ENTERTAINMENT
+"beats",57,,ENTERTAINMENT
+"candy jar",57,58,ENTERTAINMENT
+"dave and busters",57,,ENTERTAINMENT
+"loan app: instant cash advance",57,,FINANCE
+"bitcoin",57,,FINANCE
+"borrow money",57,,FINANCE
+"sofi: banking & investing",57,5,FINANCE
+"bread financial",57,57,FINANCE
+"connect ebt",57,58,FINANCE
+"bofa",57,51,FINANCE
+"merrill lynch",57,,FINANCE
+"applebees",57,,FOOD_DRINK
+"crumbl",57,32,FOOD_DRINK
+"pizza",57,,FOOD_DRINK
+"food delivery",57,58,FOOD_DRINK
+"einstein bros bagels",57,57,FOOD_DRINK
+"paris baguette",57,,FOOD_DRINK
+"dumb ways to die",57,57,GAMES
+"battle cats",57,59,GAMES
+"war thunder mobile",57,59,GAMES
+"vrchat",57,58,GAMES
+"mlbb",57,30,GAMES
+"cash avalanche",57,,GAMES
+"soduku game",57,57,GAMES
+"castle busters",57,57,GAMES
+"fighting games",57,58,GAMES
+"bingo cash",57,58,GAMES
+"farmville",57,57,GAMES
+"borgata casino",57,,GAMES
+"card games",57,59,GAMES
+"gorebox",57,59,GAMES
+"anime games",57,58,GAMES
+"farm",57,58,GAMES
+"geoguesser",57,,GAMES
+"gun games",57,59,GAMES
+"netflix games",57,58,GAMES
+"friday night funkin",57,,GAMES
+"top top",57,60,GAMES
+"bubble pop",57,,GAMES
+"gun",57,59,GAMES
+"wuthering waves",57,57,GAMES
+"fitbit mobile ap",57,59,HEALTH_FITNESS
+"epic haiku",57,57,HEALTH_FITNESS
+"clue",57,59,HEALTH_FITNESS
+"the cut",57,,LIFESTYLE
+"vagaro",57,59,LIFESTYLE
+"fiverr",57,,LIFESTYLE
+"vesync",57,57,LIFESTYLE
+"candle",57,24,LIFESTYLE
+"military benefits",57,58,LIFESTYLE
+"mlb",57,57,NEW_PUBLICATION
+"merlin bird id",57,,NEW_PUBLICATION
+"wayshot",57,58,PHOTO_VIDEO
+"canon camera connect",57,61,PHOTO_VIDEO
+"canon",57,59,PHOTO_VIDEO
+"video star",57,60,PHOTO_VIDEO
+"higgsfield",57,56,PHOTO_VIDEO
+"cricut",57,40,PRODUCTIVITY_UTILITIES
+"the google authenticator арр",57,,PRODUCTIVITY_UTILITIES
+"cursor",57,,PRODUCTIVITY_UTILITIES
+"bitmoji",57,,PRODUCTIVITY_UTILITIES
+"focus",57,58,PRODUCTIVITY_UTILITIES
+"ways",57,57,PRODUCTIVITY_UTILITIES
+"v",57,,PRODUCTIVITY_UTILITIES
+"game maps irl",57,51,PRODUCTIVITY_UTILITIES
+"v2raytun",57,57,PRODUCTIVITY_UTILITIES
+"cardsale",57,,PRODUCTIVITY_UTILITIES
+"todoist",57,57,PRODUCTIVITY_UTILITIES
+"brother printer app",57,,PRODUCTIVITY_UTILITIES
+"fax from iphone free",57,,PRODUCTIVITY_UTILITIES
+"apple developer",57,,PRODUCTIVITY_UTILITIES
+"chat gpt 5.0",57,5,PRODUCTIVITY_UTILITIES
+"verizon call filter",57,59,PRODUCTIVITY_UTILITIES
+"victoria’s secret app",57,,SHOPPING
+"dsw",57,59,SHOPPING
+"sams club",57,36,SHOPPING
+"vintage",57,57,SHOPPING
+"clover",57,,SHOPPING
+"weward",57,,SHOPPING
+"mac bid",57,59,SHOPPING
+"nellis auction",57,58,SHOPPING
+"cars.com",57,,SHOPPING
+"bjs",57,,SHOPPING
+"new balance",57,59,SHOPPING
+"crocs",57,,SHOPPING
+"youngla",57,,SHOPPING
+"tea",57,61,SOCIAL_NETWORKING
+"neighborhood app",57,58,SOCIAL_NETWORKING
+"doorlist",57,46,SOCIAL_NETWORKING
+"the zoom app for iphone free",57,23,SOCIAL_NETWORKING
+"bumble dating app: meet & date",57,5,SOCIAL_NETWORKING
+"badoo — dating. chats. friends",57,5,SOCIAL_NETWORKING
+"bird",57,,TRAVEL
+"naver map",57,58,TRAVEL
+"viator",57,58,TRAVEL
+"citymapper",57,59,TRAVEL
+"carnival cruise",57,60,TRAVEL
+"gatewise",57,,TRAVEL
+"greyhound",57,58,TRAVEL
+"zoox",57,60,TRAVEL
+"celebrity cruises",57,58,TRAVEL
+"good pizza great pizza",57,58,GAMES
+"bambu lab",57,58,PRODUCTIVITY_UTILITIES
+"battle.net authenticator",57,5,SOCIAL_NETWORKING
+"cod mobile",57,5,GAMES
+"beamng drive",57,,GAMES
+"compass time",57,,PRODUCTIVITY_UTILITIES
+"hotmail",57,40,PRODUCTIVITY_UTILITIES
+"lulus",57,56,SHOPPING
+"skype",56,57,BUSINESS
+"glassdoor",56,57,BUSINESS
+"motive driver",56,56,BUSINESS
+"one drive",56,,BUSINESS
+"pdf editor",56,57,BUSINESS
+"blue yonder workforce",56,,BUSINESS
+"college board",56,,EDUCATION
+"frontline education",56,,EDUCATION
+"go fan",56,40,ENTERTAINMENT
+"valorant",56,57,ENTERTAINMENT
+"tidal",56,57,ENTERTAINMENT
+"abc tv",56,,ENTERTAINMENT
+"cox",56,57,ENTERTAINMENT
+"chromecast",56,58,ENTERTAINMENT
+"vivid seats",56,56,ENTERTAINMENT
+"tod",56,51,ENTERTAINMENT
+"barbie",56,58,ENTERTAINMENT
+"castbox",56,56,ENTERTAINMENT
+"fever",56,58,ENTERTAINMENT
+"top golf",56,57,ENTERTAINMENT
+"mp3 converter",56,56,ENTERTAINMENT
+"bright money",56,56,FINANCE
+"barclays us app",56,59,FINANCE
+"bank mobile",56,57,FINANCE
+"bridgit",56,33,FINANCE
+"banco del bienestar",56,58,FINANCE
+"way2go card",56,57,FINANCE
+"weee",56,58,FOOD_DRINK
+"cicis pizza",56,,FOOD_DRINK
+"baskin robbins",56,,FOOD_DRINK
+"free wawa app",56,26,FOOD_DRINK
+"seven brew",56,25,FOOD_DRINK
+"rostics",56,56,FOOD_DRINK
+"chowdeck",56,57,FOOD_DRINK
+"nikke",56,58,GAMES
+"vita majong games free",56,56,GAMES
+"candy crush soda saga",56,57,GAMES
+"dead by daylight",56,,GAMES
+"flappy bird",56,,GAMES
+"mohegan sun casino",56,56,GAMES
+"fishing games",56,58,GAMES
+"jackpot nights",56,56,GAMES
+"halloween",56,40,GAMES
+"digimon",56,,GAMES
+"airplane games",56,58,GAMES
+"cooking mama",56,57,GAMES
+"fallout shelter",56,,GAMES
+"ceaser casino",56,,GAMES
+"cube solver",56,39,GAMES
+"fruit merge",56,,GAMES
+"animal crossing",56,57,GAMES
+"tic tac toe",56,58,GAMES
+"motorcycle games",56,57,GAMES
+"植物大战僵尸",56,56,GAMES
+"calorie counter",56,57,HEALTH_FITNESS
+"heart rate monitor free",56,57,HEALTH_FITNESS
+"va.gov",56,,HEALTH_FITNESS
+"what to expect",56,,HEALTH_FITNESS
+"club pilates",56,,HEALTH_FITNESS
+"noom",56,,HEALTH_FITNESS
+"follow my health",56,57,HEALTH_FITNESS
+"veryfit",56,58,HEALTH_FITNESS
+"corrlinks",56,56,LIFESTYLE
+"burlington",56,,LIFESTYLE
+"nfl network",56,52,NEW_PUBLICATION
+"fox nation",56,57,NEW_PUBLICATION
+"beauty cam",56,,PHOTO_VIDEO
+"captions",56,,PHOTO_VIDEO
+"cvs photo",56,,PHOTO_VIDEO
+"v380 pro",56,56,PHOTO_VIDEO
+"heygen",56,58,PHOTO_VIDEO
+"chat gpt 4.0 free",56,5,PRODUCTIVITY_UTILITIES
+"fastlink",56,,PRODUCTIVITY_UTILITIES
+"wayz",56,37,PRODUCTIVITY_UTILITIES
+"duke energy",56,56,PRODUCTIVITY_UTILITIES
+"divar دیوار",56,30,PRODUCTIVITY_UTILITIES
+"vanish",56,53,PRODUCTIVITY_UTILITIES
+"eco gpt",56,,PRODUCTIVITY_UTILITIES
+"aol mail app",56,,PRODUCTIVITY_UTILITIES
+"nissan connect app",56,58,PRODUCTIVITY_UTILITIES
+"hushed",56,56,PRODUCTIVITY_UTILITIES
+"cannon printer app",56,58,PRODUCTIVITY_UTILITIES
+"focus friend",56,51,PRODUCTIVITY_UTILITIES
+"free vpn fast",56,59,PRODUCTIVITY_UTILITIES
+"vpn proxy master",56,56,PRODUCTIVITY_UTILITIES
+"md vinyl",56,54,PRODUCTIVITY_UTILITIES
+"fast vpn",56,56,PRODUCTIVITY_UTILITIES
+"nfc tools",56,56,PRODUCTIVITY_UTILITIES
+"venice ai",56,56,PRODUCTIVITY_UTILITIES
+"mullvad vpn",56,58,PRODUCTIVITY_UTILITIES
+"carding",56,57,PRODUCTIVITY_UTILITIES
+"vinted: shop & sell",56,5,SHOPPING
+"kia connect",56,56,SHOPPING
+"dpop",56,56,SHOPPING
+"free people",56,57,SHOPPING
+"5 below",56,25,SHOPPING
+"hot topic",56,57,SHOPPING
+"back market",56,57,SHOPPING
+"coach outlet",56,,SHOPPING
+"comfort",56,,SHOPPING
+"carhartt",56,,SHOPPING
+"gift list",56,58,SHOPPING
+"corsaview",56,52,SOCIAL_NETWORKING
+"bump",56,56,SOCIAL_NETWORKING
+"growlr",56,57,SOCIAL_NETWORKING
+"facebook dating",56,,SOCIAL_NETWORKING
+"befriend",56,57,SOCIAL_NETWORKING
+"what’s up",56,,SOCIAL_NETWORKING
+"followers and unfollowers",56,57,SOCIAL_NETWORKING
+"be real",56,28,SOCIAL_NETWORKING
+"wa business",56,43,SOCIAL_NETWORKING
+"chalkboard",56,56,SPORTS
+"yummy",56,,TRAVEL
+"disney cruise app",56,59,TRAVEL
+"viva aerobus",56,56,TRAVEL
+"budget – car rental",56,5,TRAVEL
+"copa airlines",56,56,TRAVEL
+"virgin atlantic",56,57,TRAVEL
+"good coffee, great coffee",56,5,GAMES
+"food games",56,57,GAMES
+"nano banana",56,,PRODUCTIVITY_UTILITIES
+"metropolis parking",56,56,PRODUCTIVITY_UTILITIES
+"midjourney",56,,PRODUCTIVITY_UTILITIES
+"double good popcorn",56,57,PRODUCTIVITY_UTILITIES
+"vans warped tour",56,34,ENTERTAINMENT
+"theater ears",56,56,ENTERTAINMENT
+"heartopia",56,56,GAMES
+"fashion games",56,57,GAMES
+"vice city",56,,GAMES
+"christmas games",56,56,GAMES
+"فبن",56,45,PRODUCTIVITY_UTILITIES
+"cosmos",56,,PRODUCTIVITY_UTILITIES
+"copilot 365",55,56,BUSINESS
+"mega.nz",55,5,BUSINESS
+"menards®",55,,BUSINESS
+"veho",55,33,BUSINESS
+"coursera",55,,EDUCATION
+"games for kids",55,58,EDUCATION
+"babbel",55,,EDUCATION
+"cvs caremark",55,,EDUCATION
+"busuu",55,,EDUCATION
+"vibeshort",55,57,ENTERTAINMENT
+"ventra",55,44,ENTERTAINMENT
+"discovery +",55,,ENTERTAINMENT
+"control",55,56,ENTERTAINMENT
+"vk video",55,,ENTERTAINMENT
+"distrokid",55,55,ENTERTAINMENT
+"genius",55,,ENTERTAINMENT
+"clear wave",55,,ENTERTAINMENT
+"garage ringtones",55,57,ENTERTAINMENT
+"vizio tv app",55,57,ENTERTAINMENT
+"bbva mexico",55,,FINANCE
+"citizens bank",55,58,FINANCE
+"moonpay",55,55,FINANCE
+"empower retirement",55,55,FINANCE
+"vemo",55,,FINANCE
+"gate",55,,FINANCE
+"woodforest mobile banking",55,56,FINANCE
+"the credit one bank",55,,FINANCE
+"chase bank",55,39,FINANCE
+"farmers insurance",55,55,FINANCE
+"toyota financial services",55,56,FINANCE
+"moomoo",55,55,FINANCE
+"fortiva credit card",55,56,FINANCE
+"cold stone",55,59,FOOD_DRINK
+"hearthstone",55,56,GAMES
+"block craft",55,60,GAMES
+"sodoku",55,56,GAMES
+"scary games",55,,GAMES
+"golf clash",55,54,GAMES
+"jetpack joyride",55,,GAMES
+"brawl",55,32,GAMES
+"4 player games",55,57,GAMES
+"disney solitaire",55,56,GAMES
+"ladder",55,,HEALTH_FITNESS
+"fat secret",55,,HEALTH_FITNESS
+"nourish",55,56,HEALTH_FITNESS
+"natural cycles",55,55,HEALTH_FITNESS
+"food tracker",55,58,HEALTH_FITNESS
+"hotworx",55,55,HEALTH_FITNESS
+"hallow: prayer & meditation",55,5,HEALTH_FITNESS
+"be my eyes",55,57,LIFESTYLE
+"my gmc mobile app",55,60,LIFESTYLE
+"zola",55,55,LIFESTYLE
+"happy lighting",55,57,LIFESTYLE
+"livescore",55,,NEW_PUBLICATION
+"haven",55,56,NEW_PUBLICATION
+"biblia",55,47,NEW_PUBLICATION
+"card scanner",55,56,NEW_PUBLICATION
+"night sky",55,56,NEW_PUBLICATION
+"gorilla tag",55,57,NEW_PUBLICATION
+"camera connect",55,32,PHOTO_VIDEO
+"cameo",55,55,PHOTO_VIDEO
+"gopro",55,60,PHOTO_VIDEO
+"davinci resolve",55,,PHOTO_VIDEO
+"video",55,58,PHOTO_VIDEO
+"adobe express",55,55,PHOTO_VIDEO
+"epik",55,56,PHOTO_VIDEO
+"my verison app",55,29,PRODUCTIVITY_UTILITIES
+"gemini notebook",55,,PRODUCTIVITY_UTILITIES
+"nordvpn",55,,PRODUCTIVITY_UTILITIES
+"flipkart",55,,SHOPPING
+"noon",55,,SHOPPING
+"bmw",55,,SHOPPING
+"farfetch",55,56,SHOPPING
+"scentbird",55,,SHOPPING
+"zeelool",55,56,SHOPPING
+"boot barn",55,,SHOPPING
+"brandy melville",55,55,SHOPPING
+"banana republic",55,55,SHOPPING
+"sea soul",55,,SOCIAL_NETWORKING
+"tato talk",55,55,SOCIAL_NETWORKING
+"clapper: video, live, chat",55,,SOCIAL_NETWORKING
+"whatsapp web",55,,SOCIAL_NETWORKING
+"duet dating app: chat & meet",55,,SOCIAL_NETWORKING
+"peeps",55,55,SOCIAL_NETWORKING
+"christian dating",55,55,SOCIAL_NETWORKING
+"circle",55,57,SOCIAL_NETWORKING
+"fake number",55,,SOCIAL_NETWORKING
+"what",55,,SOCIAL_NETWORKING
+"card ladder",55,55,SPORTS
+"dabble",55,55,SPORTS
+"mcm events",55,5,SPORTS
+"ceaser sportsbook",55,,SPORTS
+"bound",55,,SPORTS
+"teamworks",55,58,SPORTS
+"six flags",55,,TRAVEL
+"trivago",55,,TRAVEL
+"zoox las vegas",55,5,TRAVEL
+"get your guide",55,,TRAVEL
+"breeze",55,56,TRAVEL
+"driver",55,,TRAVEL
+"flight radar",55,,TRAVEL
+"ca dmv wallet",55,,TRAVEL
+"carvia",55,,ENTERTAINMENT
+"food 4 less",55,57,SHOPPING
+"live nation",55,,ENTERTAINMENT
+"comun",55,51,FINANCE
+"emoji",55,56,PRODUCTIVITY_UTILITIES
+"number box",55,55,PRODUCTIVITY_UTILITIES
+"stud finder",55,56,PRODUCTIVITY_UTILITIES
+"lulu",55,54,SHOPPING
+"boss",54,,BUSINESS
+"microsoft copilot",54,,BUSINESS
+"doordash driver",54,32,BUSINESS
+"boss直聘",54,,BUSINESS
+"metlife",54,58,BUSINESS
+"wb job",54,54,BUSINESS
+"salon centric",54,54,BUSINESS
+"veho delivery driver",54,5,BUSINESS
+"canvas school app",54,56,EDUCATION
+"moodle",54,55,EDUCATION
+"procare: childcare app",54,29,EDUCATION
+"vocabulary",54,54,EDUCATION
+"guitartuna",54,58,EDUCATION
+"maptap",54,,EDUCATION
+"paw patrol games",54,57,EDUCATION
+"dulingo app",54,36,EDUCATION
+"goodshort",54,55,ENTERTAINMENT
+"amazon video",54,,ENTERTAINMENT
+"amazon prime video",54,,ENTERTAINMENT
+"virix pro",54,38,ENTERTAINMENT
+"airplay",54,57,ENTERTAINMENT
+"vix gratis en español",54,5,ENTERTAINMENT
+"beatstar",54,,ENTERTAINMENT
+"hulu + live tv",54,5,ENTERTAINMENT
+"talking ben",54,54,ENTERTAINMENT
+"ohio lottery app",54,,ENTERTAINMENT
+"ticketmaster.com",54,5,ENTERTAINMENT
+"crushon ai",54,56,ENTERTAINMENT
+"becu",54,,FINANCE
+"bright",54,54,FINANCE
+"dana",54,,FINANCE
+"first national bank",54,56,FINANCE
+"vola",54,53,FINANCE
+"cashea",54,,FINANCE
+"cleo: $250 fast cash advance",54,,FINANCE
+"safepal",54,,FINANCE
+"招商银行",54,54,FINANCE
+"credit",54,55,FINANCE
+"triple aaa",54,,FINANCE
+"westlake financial",54,55,FINANCE
+"morgan stanley mobile app",54,54,FINANCE
+"voya",54,56,FINANCE
+"boss money",54,,FINANCE
+"bobby approved",54,56,FOOD_DRINK
+"freddy’s steakburgers",54,5,FOOD_DRINK
+"dutch brothers coffee",54,30,FOOD_DRINK
+"chuck e cheese",54,56,FOOD_DRINK
+"tom thumb",54,54,FOOD_DRINK
+"chickfila",54,,FOOD_DRINK
+"safeway grocery store",54,,FOOD_DRINK
+"calorie tracker free",54,56,HEALTH_FITNESS
+"fitbod",54,55,HEALTH_FITNESS
+"labcorp | patient",54,,HEALTH_FITNESS
+"baby",54,,HEALTH_FITNESS
+"workout app free",54,55,HEALTH_FITNESS
+"wansview cloud",54,55,LIFESTYLE
+"govx",54,55,LIFESTYLE
+"petfinder",54,,LIFESTYLE
+"yahoo sports",54,,NEW_PUBLICATION
+"nhl",54,,NEW_PUBLICATION
+"blue letter bible",54,,NEW_PUBLICATION
+"msnow app",54,55,NEW_PUBLICATION
+"skyview",54,55,NEW_PUBLICATION
+"cnn: breaking us & world news",54,,NEW_PUBLICATION
+"nfhs",54,35,NEW_PUBLICATION
+"dazz",54,54,PHOTO_VIDEO
+"adobe lightroom",54,38,PHOTO_VIDEO
+"cutcap",54,31,PHOTO_VIDEO
+"vimeo",54,54,PHOTO_VIDEO
+"spypoint",54,54,PHOTO_VIDEO
+"vault",54,55,PHOTO_VIDEO
+"node video",54,,PHOTO_VIDEO
+"black magic cam app",54,,PHOTO_VIDEO
+"layout",54,,PHOTO_VIDEO
+"tommys express car wash",54,55,SHOPPING
+"sallys beauty supply",54,57,SHOPPING
+"kia",54,54,SHOPPING
+"flipp",54,,SHOPPING
+"chewy.com",54,5,SHOPPING
+"audi",54,56,SHOPPING
+"banco azteca",54,53,SHOPPING
+"bath and body works rewards program app",54,,SHOPPING
+"macys.com/app",54,5,SHOPPING
+"dillards app",54,,SHOPPING
+"bershka",54,,SHOPPING
+"coco",54,54,SOCIAL_NETWORKING
+"setlog",54,55,SOCIAL_NETWORKING
+"bingo live",54,54,SOCIAL_NETWORKING
+"bubble",54,,SOCIAL_NETWORKING
+"branch",54,55,SOCIAL_NETWORKING
+"apple sports",54,,SPORTS
+"choice hotels",54,54,TRAVEL
+"flixbus",54,,TRAVEL
+"capital one travel",54,,TRAVEL
+"great wolf lodge",54,54,TRAVEL
+"sixt rent a car",54,,TRAVEL
+"virgin voyages",54,54,TRAVEL
+"careem",54,,TRAVEL
+"deal soldier",54,,SHOPPING
+"coachella",54,,ENTERTAINMENT
+"beats headphone",54,,ENTERTAINMENT
+"britbox",54,55,ENTERTAINMENT
+"columbia",54,,SHOPPING
+"campfire pokemon go",54,53,SOCIAL_NETWORKING
+"xbox cloud play",54,,ENTERTAINMENT
+"j crew",54,29,SHOPPING
+"when i work",53,,BUSINESS
+"document",53,,BUSINESS
+"bamboohr",53,54,BUSINESS
+"navigate 360",53,,EDUCATION
+"goth ai math",53,55,EDUCATION
+"frontline",53,,EDUCATION
+"boddle",53,55,EDUCATION
+"canvass",53,36,EDUCATION
+"language transfer",53,,EDUCATION
+"toddler games",53,55,EDUCATION
+"coloring for kids free",53,,EDUCATION
+"big future",53,,EDUCATION
+"dazn: stream live sports",53,19,ENTERTAINMENT
+"mlb ballpark app",53,55,ENTERTAINMENT
+"volume booster",53,55,ENTERTAINMENT
+"apex",53,,ENTERTAINMENT
+"audible audiobooks & podcasts",53,5,ENTERTAINMENT
+"cinema box",53,,ENTERTAINMENT
+"motivation",53,53,ENTERTAINMENT
+"codmunity",53,49,ENTERTAINMENT
+"dish anywhere",53,,ENTERTAINMENT
+"bandcamp",53,54,ENTERTAINMENT
+"beat maker",53,,ENTERTAINMENT
+"varo bank: mobile banking",53,5,FINANCE
+"green dot",53,56,FINANCE
+"dave: credit, cash & money app",53,,FINANCE
+"frost bank",53,,FINANCE
+"currency converter",53,,FINANCE
+"citibank",53,50,FINANCE
+"dinero rapido provincial",53,40,FINANCE
+"loan app in nigeria",53,,FINANCE
+"chase.com",53,5,FINANCE
+"merrick bank credit card",53,,FINANCE
+"piggyvest",53,,FINANCE
+"cit bank",53,53,FINANCE
+"heytea",53,53,FOOD_DRINK
+"noodles and company",53,,FOOD_DRINK
+"chillis app",53,,FOOD_DRINK
+"jacks",53,53,FOOD_DRINK
+"frys",53,,FOOD_DRINK
+"bravo",53,55,FOOD_DRINK
+"bevel",53,,HEALTH_FITNESS
+"grow therapy",53,54,HEALTH_FITNESS
+"nike training club",53,54,HEALTH_FITNESS
+"vsp vision care",53,56,HEALTH_FITNESS
+"vasa fitness.",53,,HEALTH_FITNESS
+"wayk",53,53,HEALTH_FITNESS
+"verizon family",53,53,LIFESTYLE
+"wakie",53,,LIFESTYLE
+"petlibro",53,,LIFESTYLE
+"cesco digital",53,54,LIFESTYLE
+"cuffed: dating & relationships",53,5,LIFESTYLE
+"dyson",53,58,LIFESTYLE
+"viva vpn",53,55,NEW_PUBLICATION
+"bookshelf",53,,NEW_PUBLICATION
+"biblia reina valera 1960 gratis en español",53,5,NEW_PUBLICATION
+"bbc news",53,,NEW_PUBLICATION
+"crime radar dispatch alerts",53,40,NEW_PUBLICATION
+"naver",53,53,NEW_PUBLICATION
+"cnbc",53,56,NEW_PUBLICATION
+"the haven bible app",53,53,NEW_PUBLICATION
+"digital camera",53,,PHOTO_VIDEO
+"body tune",53,54,PHOTO_VIDEO
+"ai video",53,,PHOTO_VIDEO
+"adobe photoshop",53,34,PHOTO_VIDEO
+"photo booth",53,57,PHOTO_VIDEO
+"clips",53,56,PHOTO_VIDEO
+"zenni optical",53,56,SHOPPING
+"vented",53,5,SHOPPING
+"maurices",53,,SHOPPING
+"boohooman",53,,SHOPPING
+"vista auction",53,53,SHOPPING
+"louis vuitton",53,53,SHOPPING
+"puma",53,53,SHOPPING
+"vevor",53,54,SHOPPING
+"ross",53,56,SHOPPING
+"coupon24",53,,SHOPPING
+"savage x fenty",53,,SHOPPING
+"lc waikiki",53,,SHOPPING
+"comfrt",53,,SHOPPING
+"next door",53,30,SOCIAL_NETWORKING
+"facebook.com",53,,SOCIAL_NETWORKING
+"new phone number free",53,57,SOCIAL_NETWORKING
+"beer buddy",53,51,SOCIAL_NETWORKING
+"grindr dating app",53,,SOCIAL_NETWORKING
+"nova",53,54,SPORTS
+"collx",53,,SPORTS
+"ryanair",53,,TRAVEL
+"trip advisor",53,,TRAVEL
+"zipcar",53,54,TRAVEL
+"disney app",53,33,TRAVEL
+"navan",53,54,TRAVEL
+"hotel tonight",53,55,TRAVEL
+"emirates airline",53,56,TRAVEL
+"carnival",53,39,TRAVEL
+"cathay pacific",53,56,TRAVEL
+"guidebook",53,53,TRAVEL
+"yumeshipper",53,,ENTERTAINMENT
+"jackpocket",53,51,ENTERTAINMENT
+"clank world",53,,ENTERTAINMENT
+"bancoppel",53,54,FINANCE
+"honey baked ham",53,56,FOOD_DRINK
+"newegg",53,54,SHOPPING
+"couples games",53,,SOCIAL_NETWORKING
+"viu",53,53,ENTERTAINMENT
+"coppel",53,56,FINANCE
+"clip studio paint",53,55,ENTERTAINMENT
+"coupert",53,,SHOPPING
+"camel camel camel",53,57,SHOPPING
+"when to work",52,,BUSINESS
+"workvivo",52,53,BUSINESS
+"kajabi",52,53,BUSINESS
+"viettel tammi",52,53,BUSINESS
+"company cam",52,,BUSINESS
+"pdf reader",52,52,BUSINESS
+"level",52,,BUSINESS
+"rar",52,,BUSINESS
+"goto",52,55,BUSINESS
+"georgia power",52,,BUSINESS
+"workwhile",52,54,BUSINESS
+"dojo classroom",52,,EDUCATION
+"gauth ai",52,,EDUCATION
+"goth",52,53,EDUCATION
+"rosetta stone",52,52,EDUCATION
+"brilliant",52,53,EDUCATION
+"valley bank",52,,FINANCE
+"bbva",52,,FINANCE
+"super.com",52,5,FINANCE
+"bamboo",52,52,FINANCE
+"bridgecrest",52,53,FINANCE
+"freedom mortgage",52,,FINANCE
+"vodafone",52,54,FINANCE
+"beem",52,52,FINANCE
+"city bank",52,52,FINANCE
+"ember",52,56,FINANCE
+"bancolombia",52,54,FINANCE
+"gm financial mobile",52,56,FINANCE
+"bitget",52,,FINANCE
+"credit card",52,53,FINANCE
+"navy federal mobile banking app",52,,FINANCE
+"cherry financing",52,,FINANCE
+"cinnabon",52,,FOOD_DRINK
+"factor meals",52,,FOOD_DRINK
+"zepto",52,38,FOOD_DRINK
+"h-e-b curbside",52,5,FOOD_DRINK
+"blood pressure monitor app free",52,33,HEALTH_FITNESS
+"fig",52,54,HEALTH_FITNESS
+"how we feel",52,53,HEALTH_FITNESS
+"vibrate phone",52,54,HEALTH_FITNESS
+"clue period & cycle tracker",52,5,HEALTH_FITNESS
+"fasting tracker",52,53,HEALTH_FITNESS
+"workout tracker",52,53,HEALTH_FITNESS
+"mira",52,51,HEALTH_FITNESS
+"common spirit patient portal",52,,HEALTH_FITNESS
+"vet tix",52,53,LIFESTYLE
+"cozy couples",52,,LIFESTYLE
+"chyrpe",52,,LIFESTYLE
+"xfinity home",52,,LIFESTYLE
+"couple joy",52,,LIFESTYLE
+"everything aa",52,52,LIFESTYLE
+"nintendo switch parental controls",52,53,LIFESTYLE
+"ember mug",52,39,LIFESTYLE
+"dodge",52,,LIFESTYLE
+"thanh niên việt nam",52,38,NEW_PUBLICATION
+"creed",52,54,NEW_PUBLICATION
+"clima",52,54,NEW_PUBLICATION
+"louisiana geaux vote",52,5,NEW_PUBLICATION
+"pure status",52,,PHOTO_VIDEO
+"creators app",52,55,PHOTO_VIDEO
+"amazon seller app",52,,SHOPPING
+"gem",52,,SHOPPING
+"chevy app",52,44,SHOPPING
+"my chevy app",52,5,SHOPPING
+"woot",52,56,SHOPPING
+"survey",52,54,SHOPPING
+"schnucks app",52,,SHOPPING
+"warby parker",52,53,SHOPPING
+"buckle",52,,SHOPPING
+"discount tire",52,,SHOPPING
+"clothes",52,55,SHOPPING
+"govauctions.com",52,5,SHOPPING
+"barq",52,,SOCIAL_NETWORKING
+"correct pay",52,52,SOCIAL_NETWORKING
+"safew",52,,SOCIAL_NETWORKING
+"christian mingle",52,52,SOCIAL_NETWORKING
+"golf genius app",52,53,SPORTS
+"fishbrain",52,53,SPORTS
+"topps",52,52,SPORTS
+"citi bike",52,56,TRAVEL
+"caesars rewards",52,,TRAVEL
+"clipper card",52,55,TRAVEL
+"curb taxi",52,55,TRAVEL
+"moovit",52,54,TRAVEL
+"waymo autonomous ride-hailing",52,5,TRAVEL
+"taxi",52,26,TRAVEL
+"cheapoair",52,52,TRAVEL
+"wizz air",52,23,TRAVEL
+"carnival hub",52,26,TRAVEL
+"ncl",52,,TRAVEL
+"brightline",52,53,TRAVEL
+"bed bath and beyond",52,,SHOPPING
+"cabelas",52,,SHOPPING
+"blizzard authenticator",52,29,SOCIAL_NETWORKING
+"drybar",52,45,LIFESTYLE
+"dual camera",52,52,PHOTO_VIDEO
+"bazaar",52,46,SHOPPING
+"cleartok: repost remover",52,,SOCIAL_NETWORKING
+"caixa",52,38,FINANCE
+"student beans",52,52,SHOPPING
+"champs",52,53,SHOPPING
+"carters",52,,SHOPPING
+"tommy hilfiger",52,53,SHOPPING
+"cvent",51,,BUSINESS
+"cbp home",51,52,BUSINESS
+"connectwise control",51,55,BUSINESS
+"dialpad",51,51,BUSINESS
+"deputy",51,51,BUSINESS
+"study fetch",51,51,EDUCATION
+"peak",51,51,EDUCATION
+"guitar tuner free",51,40,EDUCATION
+"toddler games for 2 year olds",51,52,EDUCATION
+"games for toddlers 2-4 years old",51,5,EDUCATION
+"duolingo-language lessons",51,5,EDUCATION
+"get mobile",51,,FINANCE
+"western union®: money transfer",51,5,FINANCE
+"bikash app",51,,FINANCE
+"grey",51,52,FINANCE
+"mileage tracker",51,53,FINANCE
+"get",51,,FINANCE
+"yogurtland",51,,FOOD_DRINK
+"black rock coffee",51,,FOOD_DRINK
+"philz coffee",51,,FOOD_DRINK
+"seven eleven",51,21,FOOD_DRINK
+"golden corral",51,52,FOOD_DRINK
+"caseys",51,,FOOD_DRINK
+"cafe rio",51,51,FOOD_DRINK
+"dutch",51,52,FOOD_DRINK
+"didi food",51,,FOOD_DRINK
+"cfa",51,52,FOOD_DRINK
+"winn dixie app",51,52,FOOD_DRINK
+"the fresh market",51,,FOOD_DRINK
+"pit boss app",51,,FOOD_DRINK
+"coldstone creamery",51,20,FOOD_DRINK
+"golf now",51,53,HEALTH_FITNESS
+"va",51,52,HEALTH_FITNESS
+"chronometer food tracker",51,52,HEALTH_FITNESS
+"farmatodo",51,51,HEALTH_FITNESS
+"kaiser",51,36,HEALTH_FITNESS
+"lively",51,,HEALTH_FITNESS
+"chuze fitness.",51,,HEALTH_FITNESS
+"t-mobile tuesdays",51,5,LIFESTYLE
+"whering",51,,LIFESTYLE
+"nebula",51,52,LIFESTYLE
+"covenant eyes",51,,LIFESTYLE
+"cuffed",51,21,LIFESTYLE
+"eero.com/app",51,5,LIFESTYLE
+"vivint smart home app",51,42,LIFESTYLE
+"bosch home connect",51,,LIFESTYLE
+"build a bear",51,,LIFESTYLE
+"tomodachi life",51,53,NEW_PUBLICATION
+"book tracker",51,,NEW_PUBLICATION
+"collector",51,53,NEW_PUBLICATION
+"the washington post",51,52,NEW_PUBLICATION
+"newsmax",51,54,NEW_PUBLICATION
+"fujifilm",51,52,PHOTO_VIDEO
+"davinci",51,,PHOTO_VIDEO
+"cutz",51,,PHOTO_VIDEO
+"background remover",51,59,PHOTO_VIDEO
+"soda",51,51,PHOTO_VIDEO
+"adobe firefly",51,54,PHOTO_VIDEO
+"dsw designer shoe warehouse",51,5,SHOPPING
+"iphone",51,53,SHOPPING
+"vs",51,49,SHOPPING
+"whatnot: buy, sell, go live",51,,SHOPPING
+"wayfair – shop all things home",51,5,SHOPPING
+"vanilla",51,52,SHOPPING
+"discogs",51,,SHOPPING
+"volkswagen",51,52,SHOPPING
+"pet supplies plus",51,,SHOPPING
+"deal dash",51,,SHOPPING
+"nova soccer",51,53,SPORTS
+"espn bet",51,,SPORTS
+"flowbird parking",51,,TRAVEL
+"seaworld",51,,TRAVEL
+"been",51,51,TRAVEL
+"best western",51,52,TRAVEL
+"green sm",51,52,TRAVEL
+"crypto wallet",51,51,FINANCE
+"vt",51,50,SHOPPING
+"rural king",51,,SHOPPING
+"claimhunt – claim settlement",51,,FINANCE
+"banrural",51,51,FINANCE
+"wave money",51,53,FINANCE
+"cowrywise",51,,FINANCE
+"evry jewels",51,52,SHOPPING
+"banner bank",51,51,FINANCE
+"cheba hut",51,,FOOD_DRINK
+"cvent events",50,,BUSINESS
+"benefitplace",50,,BUSINESS
+"hirevue",50,51,BUSINESS
+"co pilot",50,,BUSINESS
+"viventium",50,51,BUSINESS
+"wetransfer",50,53,BUSINESS
+"central reach",50,52,BUSINESS
+"backstage",50,51,BUSINESS
+"nectar",50,50,BUSINESS
+"beekeeper",50,,BUSINESS
+"curri",50,,BUSINESS
+"bigfuture school",50,,EDUCATION
+"gleam",50,51,EDUCATION
+"dmv test",50,42,EDUCATION
+"memrise",50,,EDUCATION
+"calculadora",50,30,EDUCATION
+"vandraw",50,53,EDUCATION
+"hotmart",50,51,EDUCATION
+"bang",50,50,EDUCATION
+"niche",50,50,EDUCATION
+"paw patrol",50,33,EDUCATION
+"cake",50,50,EDUCATION
+"guitar center",50,50,EDUCATION
+"blaze pizza",50,52,FOOD_DRINK
+"wee",50,50,FOOD_DRINK
+"cook unity",50,51,FOOD_DRINK
+"85c bakery cafe",50,51,FOOD_DRINK
+"bolt food",50,,FOOD_DRINK
+"the coffee bean & tea leaf",50,,FOOD_DRINK
+"playa bowls",50,50,FOOD_DRINK
+"first watch app",50,53,FOOD_DRINK
+"biggby coffee",50,,FOOD_DRINK
+"vivino wine app",50,53,FOOD_DRINK
+"fry’s grocery",50,,FOOD_DRINK
+"farmer boys",50,50,FOOD_DRINK
+"map my run",50,,HEALTH_FITNESS
+"uhc",50,,HEALTH_FITNESS
+"ovulation tracker",50,50,HEALTH_FITNESS
+"equinox",50,,HEALTH_FITNESS
+"client portal",50,49,HEALTH_FITNESS
+"banfield pet hospital",50,51,HEALTH_FITNESS
+"baby center",50,52,HEALTH_FITNESS
+"philips hearlink 2",50,,HEALTH_FITNESS
+"bcbstx",50,53,HEALTH_FITNESS
+"corepower yoga app",50,53,HEALTH_FITNESS
+"first alert by resideo",50,54,LIFESTYLE
+"community",50,,LIFESTYLE
+"flush",50,,LIFESTYLE
+"gmc",50,5,LIFESTYLE
+"tarot",50,54,LIFESTYLE
+"12123",50,,LIFESTYLE
+"european wax center",50,,LIFESTYLE
+"control4",50,52,LIFESTYLE
+"victory shield",50,50,LIFESTYLE
+"dreo",50,,LIFESTYLE
+"fresha",50,,LIFESTYLE
+"espn unlimited app",50,,NEW_PUBLICATION
+"nfl games",50,27,NEW_PUBLICATION
+"broadcastify",50,51,NEW_PUBLICATION
+"formula 1",50,52,NEW_PUBLICATION
+"umingle",50,,NEW_PUBLICATION
+"bible hub",50,53,NEW_PUBLICATION
+"webnovel",50,51,NEW_PUBLICATION
+"chromagraph camera",50,49,PHOTO_VIDEO
+"nikon snapbridge",50,52,PHOTO_VIDEO
+"dreamface",50,,PHOTO_VIDEO
+"command",50,,PHOTO_VIDEO
+"meme maker",50,,PHOTO_VIDEO
+"bazaart",50,52,PHOTO_VIDEO
+"viidure",50,51,PHOTO_VIDEO
+"ism",50,50,PHOTO_VIDEO
+"tattoo design",50,50,PHOTO_VIDEO
+"tiktok live studio",50,48,PHOTO_VIDEO
+"chrono24",50,50,SHOPPING
+"fix price",50,,SHOPPING
+"boutiqaat",50,,SHOPPING
+"fixd",50,,SHOPPING
+"365 bets",50,50,SPORTS
+"viking voyager",50,,TRAVEL
+"cedar point",50,32,TRAVEL
+"circuit",50,50,TRAVEL
+"bounce",50,,TRAVEL
+"vrbo vacation rentals",50,5,TRAVEL
+"philippine airlines",50,,TRAVEL
+"cabify",50,,TRAVEL
+"boutboard",50,,SPORTS
+"level tool free",50,,BUSINESS
+"bswift mobile",49,,BUSINESS
+"citrix workspace",49,51,BUSINESS
+"comp portal app",49,,BUSINESS
+"adobe connect",49,50,BUSINESS
+"defender",49,49,BUSINESS
+"veryable",49,50,BUSINESS
+"dojo",49,,EDUCATION
+"college",49,,EDUCATION
+"beam",49,,EDUCATION
+"toddler games for 3 year olds",49,50,EDUCATION
+"dior",49,50,EDUCATION
+"fluently",49,,EDUCATION
+"charleys philly steaks",49,52,FOOD_DRINK
+"coopers hawk wine club",49,,FOOD_DRINK
+"bibibop",49,49,FOOD_DRINK
+"grub hub delivery",49,28,FOOD_DRINK
+"peets coffee",49,50,FOOD_DRINK
+"captain d’s",49,,FOOD_DRINK
+"royal farms",49,52,FOOD_DRINK
+"seamless",49,,FOOD_DRINK
+"belly",49,,FOOD_DRINK
+"fooda",49,49,FOOD_DRINK
+"h-e-b delivery",49,5,FOOD_DRINK
+"chagee",49,48,FOOD_DRINK
+"chicken express",49,49,FOOD_DRINK
+"ghin mobile app",49,,HEALTH_FITNESS
+"blood sugar monitor app free",49,52,HEALTH_FITNESS
+"clockology",49,50,HEALTH_FITNESS
+"cvs otc health solutions app",49,,HEALTH_FITNESS
+"donor hub",49,,HEALTH_FITNESS
+"biolife",49,38,HEALTH_FITNESS
+"fast",49,50,HEALTH_FITNESS
+"bcbs",49,23,HEALTH_FITNESS
+"coros",49,49,HEALTH_FITNESS
+"yoga",49,,HEALTH_FITNESS
+"heart rate",49,52,HEALTH_FITNESS
+"benefits pro",49,,HEALTH_FITNESS
+"cove",49,,LIFESTYLE
+"neighbor",49,51,LIFESTYLE
+"daimon: your personal ai",49,,LIFESTYLE
+"phillips hue app",49,,LIFESTYLE
+"apple invites",49,,LIFESTYLE
+"the merlin bird app",49,44,NEW_PUBLICATION
+"goodnovel",49,53,NEW_PUBLICATION
+"watch duty",49,49,NEW_PUBLICATION
+"the bible project",49,,NEW_PUBLICATION
+"daily bible verse",49,51,NEW_PUBLICATION
+"crime",49,50,NEW_PUBLICATION
+"chirp audiobooks",49,49,NEW_PUBLICATION
+"chirp",49,50,NEW_PUBLICATION
+"vine",49,,NEW_PUBLICATION
+"surfline",49,49,NEW_PUBLICATION
+"noaa weather free",49,,NEW_PUBLICATION
+"video compressor",49,52,PHOTO_VIDEO
+"reveal",49,,PHOTO_VIDEO
+"meme",49,,PHOTO_VIDEO
+"visco",49,49,PHOTO_VIDEO
+"filmora",49,50,PHOTO_VIDEO
+"chatbooks",49,51,PHOTO_VIDEO
+"reverse",49,,PHOTO_VIDEO
+"crushie ai",49,50,PHOTO_VIDEO
+"live football tv",49,,SPORTS
+"mcm",49,37,SPORTS
+"busch gardens",49,51,TRAVEL
+"viva",49,50,TRAVEL
+"curb",49,5,TRAVEL
+"sixt",49,,TRAVEL
+"new jersey transit",49,31,TRAVEL
+"gojek",49,50,TRAVEL
+"move it",49,50,TRAVEL
+"jet blue",49,,TRAVEL
+"msnbc free app",49,42,NEW_PUBLICATION
+"bandana jobs",49,49,BUSINESS
+"contour diabetes app",49,50,HEALTH_FITNESS
+"mid",49,,TRAVEL
+"copy my data",48,48,BUSINESS
+"viettel",48,48,BUSINESS
+"vagaro pro",48,30,BUSINESS
+"cornerstone",48,49,BUSINESS
+"geotab drive",48,,BUSINESS
+"fedex.com",48,5,BUSINESS
+"calculate84",48,50,BUSINESS
+"by wfm",48,,BUSINESS
+"buildertrend",48,,BUSINESS
+"club car wash",48,,BUSINESS
+"cad",48,,BUSINESS
+"caculator",48,,BUSINESS
+"city tele coin",48,49,BUSINESS
+"cubesmart",48,50,BUSINESS
+"five star",48,,EDUCATION
+"campus parent",48,49,EDUCATION
+"beanstack",48,,EDUCATION
+"army",48,49,EDUCATION
+"mcd",48,,FOOD_DRINK
+"chipotle ap",48,24,FOOD_DRINK
+"cafe zupas",48,49,FOOD_DRINK
+"flashfood",48,,FOOD_DRINK
+"coffee bean",48,48,FOOD_DRINK
+"culvers rewards",48,,FOOD_DRINK
+"burger",48,,FOOD_DRINK
+"getir",48,,FOOD_DRINK
+"brightspace",48,53,HEALTH_FITNESS
+"menufit free",48,,HEALTH_FITNESS
+"the fitbit inspire 3 app",48,,HEALTH_FITNESS
+"amped fitness",48,,HEALTH_FITNESS
+"bitepal",48,,HEALTH_FITNESS
+"cycle tracker",48,,HEALTH_FITNESS
+"massage envy",48,,HEALTH_FITNESS
+"zozofit",48,51,HEALTH_FITNESS
+"baylor scott and white health",48,52,HEALTH_FITNESS
+"carb manager",48,48,HEALTH_FITNESS
+"glp 1 tracker",48,49,HEALTH_FITNESS
+"kilo",48,46,HEALTH_FITNESS
+"vsp",48,5,HEALTH_FITNESS
+"nike run",48,23,HEALTH_FITNESS
+"showing time app",48,50,LIFESTYLE
+"chachat",48,46,LIFESTYLE
+"first alert",48,39,LIFESTYLE
+"woofz: dog training",48,48,LIFESTYLE
+"couples app",48,,LIFESTYLE
+"flush toilet finder & map",48,5,LIFESTYLE
+"everbridge",48,49,LIFESTYLE
+"supercuts",48,50,LIFESTYLE
+"dianping",48,35,LIFESTYLE
+"hotpads",48,51,LIFESTYLE
+"petdesk app",48,,LIFESTYLE
+"cohley",48,47,LIFESTYLE
+"tarteel",48,41,NEW_PUBLICATION
+"catholic bible",48,50,NEW_PUBLICATION
+"sky guide",48,51,NEW_PUBLICATION
+"viz",48,47,NEW_PUBLICATION
+"barnes and noble",48,22,NEW_PUBLICATION
+"newsbreak: local news & alerts",48,5,NEW_PUBLICATION
+"nfhs network school broadcast program",48,5,NEW_PUBLICATION
+"champions league",48,41,NEW_PUBLICATION
+"detail",48,48,PHOTO_VIDEO
+"collage photos free",48,28,PHOTO_VIDEO
+"camera 360",48,51,PHOTO_VIDEO
+"ai video maker",48,,PHOTO_VIDEO
+"body",48,49,PHOTO_VIDEO
+"vista print",48,50,PHOTO_VIDEO
+"download video",48,40,PHOTO_VIDEO
+"besoccer",48,52,SPORTS
+"gett",48,,TRAVEL
+"frontier internet",48,,TRAVEL
+"didi driver",48,,TRAVEL
+"bounce: luggage storage nearby",48,,TRAVEL
+"clipper",48,40,TRAVEL
+"visit japan web",48,50,TRAVEL
+"bonvoy",48,,TRAVEL
+"visa airport companion",48,48,TRAVEL
+"celebrity cruise line",48,41,TRAVEL
+"big future college board",48,,EDUCATION
+"buff",48,45,HEALTH_FITNESS
+"florida blue",48,,HEALTH_FITNESS
+"bodi",48,47,HEALTH_FITNESS
+"military calisthenics",48,47,HEALTH_FITNESS
+"molina healthcare",48,51,HEALTH_FITNESS
+"crave",48,,LIFESTYLE
+"cycle ai",48,,LIFESTYLE
+"cnbc: stock market & business",48,5,NEW_PUBLICATION
+"grasshopper",48,,BUSINESS
+"wegolook",48,47,BUSINESS
+"vivino",48,21,FOOD_DRINK
+"epic mychart",48,52,HEALTH_FITNESS
+"gateway app",48,,HEALTH_FITNESS
+"fabulous",48,,HEALTH_FITNESS
+"nutrition tracker",48,49,HEALTH_FITNESS
+"blueair air purifier",48,,LIFESTYLE
+"alabama power",48,48,BUSINESS
+"fedex delivery",48,21,BUSINESS
+"grubhub driver",48,31,FOOD_DRINK
+"vons grocery store",48,48,FOOD_DRINK
+"chow",48,49,FOOD_DRINK
+"chef iq",48,,FOOD_DRINK
+"sweatcoin",48,23,HEALTH_FITNESS
+"vibration massager",48,48,HEALTH_FITNESS
+"burlington english",47,,EDUCATION
+"facts",47,,EDUCATION
+"pearson +",47,5,EDUCATION
+"complete anatomy",47,,EDUCATION
+"navigate",47,,EDUCATION
+"brainly",47,,EDUCATION
+"dmv genie",47,48,EDUCATION
+"brain games for adults",47,,EDUCATION
+"code",47,49,EDUCATION
+"guitar tabs",47,49,EDUCATION
+"van draw",47,,EDUCATION
+"builda",47,,EDUCATION
+"duolingo abc",47,50,EDUCATION
+"chordify",47,48,EDUCATION
+"weee! grocery delivery",47,5,FOOD_DRINK
+"molly tea",47,47,FOOD_DRINK
+"factor",47,,FOOD_DRINK
+"buger king app",47,24,FOOD_DRINK
+"donatos pizza",47,,FOOD_DRINK
+"cava | order online",47,5,FOOD_DRINK
+"home chef",47,47,FOOD_DRINK
+"chubby club",47,46,FOOD_DRINK
+"costa vida",47,,FOOD_DRINK
+"bevmo",47,,FOOD_DRINK
+"burn boot camp",47,48,HEALTH_FITNESS
+"chani",47,51,LIFESTYLE
+"cadillac",47,,LIFESTYLE
+"five surveys",47,,LIFESTYLE
+"virtual keypad",47,47,LIFESTYLE
+"co—star astrology",47,,LIFESTYLE
+"care",47,,LIFESTYLE
+"chani: your astrology guide",47,5,LIFESTYLE
+"crochet",47,,LIFESTYLE
+"t-mobile internet mobile app",47,5,LIFESTYLE
+"benefithub",47,,LIFESTYLE
+"12123交管网",47,,LIFESTYLE
+"building link",47,,LIFESTYLE
+"car widget",47,48,LIFESTYLE
+"abc sports",47,,NEW_PUBLICATION
+"bird identifier",47,,NEW_PUBLICATION
+"bookplayer",47,,NEW_PUBLICATION
+"msn",47,49,NEW_PUBLICATION
+"comic",47,,NEW_PUBLICATION
+"cricket wireless, llc",47,5,NEW_PUBLICATION
+"niv bible free",47,51,NEW_PUBLICATION
+"cricbuzz",47,48,NEW_PUBLICATION
+"capcut: photo & video editor",47,,PHOTO_VIDEO
+"nikon",47,48,PHOTO_VIDEO
+"black magic",47,,PHOTO_VIDEO
+"cavana",47,47,PHOTO_VIDEO
+"videostar",47,26,PHOTO_VIDEO
+"glam ai",47,46,PHOTO_VIDEO
+"blackmagic",47,32,PHOTO_VIDEO
+"vids",47,50,PHOTO_VIDEO
+"crossbar",47,,SPORTS
+"cesar’s sportsbook",47,5,SPORTS
+"volo",47,48,SPORTS
+"boyd rewards",47,,SPORTS
+"the seaworld orlando",47,47,TRAVEL
+"u-haul rental",47,5,TRAVEL
+"airbnb.com",47,,TRAVEL
+"left",47,,TRAVEL
+"ttp global entry",47,41,TRAVEL
+"verbo",47,48,TRAVEL
+"bonjour ratp",47,,TRAVEL
+"bart official app",47,,TRAVEL
+"bush garden app",47,42,TRAVEL
+"blacklane",47,53,TRAVEL
+"viking cruises",47,,TRAVEL
+"dillons",47,47,FOOD_DRINK
+"kura sushi",47,,FOOD_DRINK
+"black rock",47,,FOOD_DRINK
+"bdubs",47,32,FOOD_DRINK
+"veryfit smart watch",47,41,HEALTH_FITNESS
+"smoothcomp",47,45,LIFESTYLE
+"cheap flights",47,49,TRAVEL
+"china airlines",47,47,TRAVEL
+"georgia wic",47,,EDUCATION
+"chuck e. cheese app",47,5,FOOD_DRINK
+"bobsweep",47,46,LIFESTYLE
+"that girl",47,,LIFESTYLE
+"kate spade",47,47,LIFESTYLE
+"beta",47,48,EDUCATION
+"cracker barrel old country store, inc.",47,,FOOD_DRINK
+"benable",47,,LIFESTYLE
+"vidiq",47,49,PHOTO_VIDEO
+"norwegian cruise line®",47,,TRAVEL
+"pearson",46,50,EDUCATION
+"canvas parent",46,46,EDUCATION
+"studentvue",46,31,EDUCATION
+"parent vue",46,,EDUCATION
+"cengage",46,42,EDUCATION
+"guth math",46,,EDUCATION
+"pleco",46,47,EDUCATION
+"gouth",46,46,EDUCATION
+"chinese",46,47,EDUCATION
+"critique ai",46,,LIFESTYLE
+"vnetraffic",46,48,LIFESTYLE
+"tarot cards",46,22,LIFESTYLE
+"gottman card decks",46,47,LIFESTYLE
+"wedding planning app",46,47,LIFESTYLE
+"cree lighting",46,45,LIFESTYLE
+"redfin homes for sale & rent",46,5,LIFESTYLE
+"daily horoscope",46,48,LIFESTYLE
+"between",46,,LIFESTYLE
+"vtech baby monitor",46,50,LIFESTYLE
+"cubicasa",46,46,LIFESTYLE
+"bein sport",46,48,NEW_PUBLICATION
+"brickify",46,,NEW_PUBLICATION
+"beenverified",46,48,NEW_PUBLICATION
+"yalla shoot",46,,NEW_PUBLICATION
+"dipsea",46,,NEW_PUBLICATION
+"catholic",46,47,NEW_PUBLICATION
+"videoleap",46,48,PHOTO_VIDEO
+"beauty",46,,PHOTO_VIDEO
+"vintage camera",46,47,PHOTO_VIDEO
+"collage maker",46,37,PHOTO_VIDEO
+"vmake",46,47,PHOTO_VIDEO
+"digital camera filter",46,,PHOTO_VIDEO
+"dofu sports free",46,,SPORTS
+"betano",46,47,SPORTS
+"gotsport",46,49,SPORTS
+"detroit lions",46,46,SPORTS
+"baller cam",46,47,SPORTS
+"drury hotels",46,48,TRAVEL
+"valley metro",46,,TRAVEL
+"ceasars rewards app",46,,TRAVEL
+"bunpo",46,48,EDUCATION
+"abc kids",46,,EDUCATION
+"banglalink",46,49,LIFESTYLE
+"msnbc",46,5,NEW_PUBLICATION
+"capture one",46,,PHOTO_VIDEO
+"b.a.a. racing app",46,,SPORTS
+"bootcamp",46,,EDUCATION
+"dreaming spanish",46,,EDUCATION
+"bobs discount furniture",46,5,LIFESTYLE
+"great clips online check-in",46,5,LIFESTYLE
+"bambino",46,47,LIFESTYLE
+"blow up",46,47,PHOTO_VIDEO
+"vest",46,47,PHOTO_VIDEO
+"clipchamp",46,48,PHOTO_VIDEO
+"vphoto smart frame",46,46,PHOTO_VIDEO
+"ca dmv",46,,TRAVEL
+"bungii driver",46,47,LIFESTYLE
+"cinmoore camera",46,,LIFESTYLE
+"background eraser",46,33,PHOTO_VIDEO
+"cruise",46,,TRAVEL
+"coach usa",46,,TRAVEL
+"wego",46,48,TRAVEL
+"vitalsource bookshelf",45,44,NEW_PUBLICATION
+"bible bff",45,47,NEW_PUBLICATION
+"book of the month",45,,NEW_PUBLICATION
+"creed: ai bible chat & buddy",45,5,NEW_PUBLICATION
+"bein connect",45,43,NEW_PUBLICATION
+"bookmory",45,,NEW_PUBLICATION
+"bookfunnel",45,,NEW_PUBLICATION
+"bench app",45,,NEW_PUBLICATION
+"fox weather app",45,47,NEW_PUBLICATION
+"eagles",45,45,NEW_PUBLICATION
+"mls",45,43,NEW_PUBLICATION
+"christian",45,47,NEW_PUBLICATION
+"betway",45,,SPORTS
+"daft king",45,28,SPORTS
+"victory+",45,5,SPORTS
+"veo live",45,32,SPORTS
+"cnn news",45,,NEW_PUBLICATION
+"news nation",45,46,NEW_PUBLICATION
+"vote",45,34,NEW_PUBLICATION
+"muslim",45,48,NEW_PUBLICATION
+"buffalo bills",45,46,SPORTS
+"nfl shop",45,45,NEW_PUBLICATION
+"vessel",45,46,NEW_PUBLICATION
+"bengals",45,,NEW_PUBLICATION
+"cfp",45,44,NEW_PUBLICATION
+"nhl hockey",44,,NEW_PUBLICATION
+"bird call identifier",44,,NEW_PUBLICATION
+"cowboy channel +",44,,SPORTS
+"buz tv",44,,SPORTS
+"bushnell golf app",44,,SPORTS
+"victory",44,,SPORTS
+"cardstock",44,,SPORTS
+"buz pro",44,,SPORTS
+"espn radio",44,,SPORTS
+"collx: sports card scanner",44,,SPORTS
+"varsity network",44,48,SPORTS
+"choctaw casino",44,,SPORTS
+"yahoo news",44,,NEW_PUBLICATION
+"beckett grading",44,,NEW_PUBLICATION
+"va ready",44,38,NEW_PUBLICATION
+"dofu",43,,SPORTS
+"plei",43,45,SPORTS
+"ballpark dj",43,39,SPORTS
+"circa sportsbook",43,46,SPORTS
+"ball ai",43,45,SPORTS
+"better",43,,SPORTS
+"byga",43,,SPORTS
+"cockpit",43,44,SPORTS
+"nova soccer hub",42,33,SPORTS
+"dofu sports",42,,SPORTS
+"béisbol play",42,5,SPORTS
+"baseball card scanner value º",42,,SPORTS
+"clippers",42,42,SPORTS
+"nova score",42,37,SPORTS
+"byga soccer",42,,SPORTS
+"deportes",42,,SPORTS
+"vacotv",42,37,SPORTS
+"chiefs mobile app",42,,SPORTS
+"gotham sports",41,42,SPORTS
+"nfl fantasy football",41,42,SPORTS
+"mika football",41,,SPORTS
+"versy live: sports scores",41,5,SPORTS
+"dallas stars",41,,SPORTS
+"detroit pistons",41,43,SPORTS
+"jazz",41,,SPORTS
+"baltimore ravens",41,39,SPORTS
+"virginia dwr",41,46,SPORTS
+"kansas city chiefs",41,5,SPORTS
+"cuddeback",41,39,SPORTS
+"banana ball",41,41,SPORTS
+"alabama outdoors",41,21,SPORTS
+"fish ai",40,41,SPORTS
+"versy live",40,44,SPORTS
+"smooth swing",40,41,SPORTS
+"bracket maker",40,,SPORTS
+"bullshooter",40,41,SPORTS
+"milb",40,,SPORTS
