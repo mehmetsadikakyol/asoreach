@@ -3,8 +3,20 @@ import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useApi } from "../api";
 import { countryName, flag, MARKET_OPTIONS } from "../country";
+import RankHistory from "./RankHistory";
 
 type SortKey = "popularity" | "rank";
+type Source = "all" | "added" | "pool";
+type Bound = { op: ">" | "<"; value: string };
+
+const SOURCES: { value: Source; label: string }[] = [
+	{ value: "all", label: "All" },
+	{ value: "added", label: "Added" },
+	{ value: "pool", label: "From pool" },
+];
+
+const withinBound = (value: number | null, { op, value: limit }: Bound) =>
+	limit === "" || (value !== null && (op === ">" ? value > Number(limit) : value < Number(limit)));
 
 export default function KeywordTracking() {
 	const [params, setParams] = useSearchParams();
@@ -69,6 +81,10 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 	const [error, setError] = useState<string | null>(null);
 	const [adding, setAdding] = useState(false);
 	const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "rank", dir: 1 });
+	const [source, setSource] = useState<Source>("all");
+	const [popularity, setPopularity] = useState<Bound>({ op: ">", value: "" });
+	const [rank, setRank] = useState<Bound>({ op: "<", value: "" });
+	const [history, setHistory] = useState<string | null>(null);
 	const base = `/api/keyword-tracking/${country}/${appId}`;
 	const { data, loading } = useApi<KeywordTrackingData>(`${base}?v=${version}`);
 	const reload = () => setVersion((v) => v + 1);
@@ -90,11 +106,19 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 	const remove = (term: string) => fetch(`${base}/${encodeURIComponent(term)}`, { method: "DELETE" }).then(reload);
 
 	const toggleSort = (key: SortKey) => setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : key === "rank" ? 1 : -1 }));
-	const keywords = [...(data?.keywords ?? [])].sort((a, b) => {
-		const x = a[sort.key];
-		const y = b[sort.key];
-		return x === null || y === null ? Number(x === null) - Number(y === null) : (x - y) * sort.dir;
-	});
+	const all = data?.keywords ?? [];
+	const keywords = all
+		.filter(
+			(k) =>
+				(source === "all" || k[source]) &&
+				withinBound(k.popularity, popularity) &&
+				withinBound(k.scannedAt && !k.rank ? MAX_SEARCH_RANK + 1 : k.rank, rank),
+		)
+		.sort((a, b) => {
+			const x = a[sort.key];
+			const y = b[sort.key];
+			return x === null || y === null ? Number(x === null) - Number(y === null) : (x - y) * sort.dir;
+		});
 	const sortHeader = (key: SortKey, label: string) => (
 		<th aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : undefined}>
 			<button className="sort-button" onClick={() => toggleSort(key)}>
@@ -115,6 +139,22 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 					Keywords from our {data.poolSize.toLocaleString()}-keyword {countryName(country)} pool where this app ranks in the top {MAX_SEARCH_RANK} are added
 					automatically. The whole pool is scanned once a week; tracked keywords are checked every day.
 				</p>
+			)}
+			{all.length > 0 && (
+				<div className="tracking-filters">
+					<div className="tabs">
+						{SOURCES.map(({ value, label }) => (
+							<button key={value} className={source === value ? "active" : ""} onClick={() => setSource(value)}>
+								{label}
+							</button>
+						))}
+					</div>
+					<BoundFilter label="Popularity" bound={popularity} onChange={setPopularity} max={100} />
+					<BoundFilter label="Rank" bound={rank} onChange={setRank} max={MAX_SEARCH_RANK} />
+					<span className="muted">
+						{keywords.length} of {all.length} keywords
+					</span>
+				</div>
 			)}
 			{loading && !data ? (
 				<p className="muted">Loading…</p>
@@ -141,7 +181,13 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 								</td>
 								<td>{keyword.popularity ?? "—"}</td>
 								<td>
-									<Rank keyword={keyword} />
+									{keyword.scannedAt ? (
+										<button className="rank-button" onClick={() => setHistory(keyword.term)} title="Show ranking trend">
+											<Rank keyword={keyword} />
+										</button>
+									) : (
+										<Rank keyword={keyword} />
+									)}
 								</td>
 								<td>
 									<Change change={keyword.change} />
@@ -159,6 +205,7 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 					</tbody>
 				</table>
 			)}
+			{history && <RankHistory country={country} appId={appId} term={history} onClose={() => setHistory(null)} />}
 		</div>
 	);
 }
@@ -171,4 +218,17 @@ function Rank({ keyword }: { keyword: TrackedKeyword }) {
 function Change({ change }: { change: number | null }) {
 	if (!change) return <span className="muted">—</span>;
 	return <span className={change > 0 ? "delta-up" : "delta-down"}>{change > 0 ? `▲ ${change}` : `▼ ${-change}`}</span>;
+}
+
+function BoundFilter({ label, bound, onChange, max }: { label: string; bound: Bound; onChange: (bound: Bound) => void; max: number }) {
+	return (
+		<label className="bound-filter">
+			{label}
+			<select value={bound.op} onChange={(e) => onChange({ ...bound, op: e.target.value as Bound["op"] })}>
+				<option value=">">&gt;</option>
+				<option value="<">&lt;</option>
+			</select>
+			<input type="number" min={1} max={max} value={bound.value} placeholder="any" onChange={(e) => onChange({ ...bound, value: e.target.value })} />
+		</label>
+	);
 }

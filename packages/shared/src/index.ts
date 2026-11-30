@@ -211,6 +211,12 @@ export interface AppRatings {
 }
 
 export const MAX_SEARCH_RANK = 250;
+export const RANK_HISTORY_RANGES = [30, 90, 180, 365];
+
+export interface RankPoint {
+	date: string;
+	rank: number | null;
+}
 
 export interface TrackedKeyword {
 	term: string;
@@ -220,6 +226,7 @@ export interface TrackedKeyword {
 	best: number | null;
 	scannedAt: string | null;
 	added: boolean;
+	pool: boolean;
 }
 
 export interface KeywordTracking {

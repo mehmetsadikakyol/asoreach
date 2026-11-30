@@ -1,4 +1,13 @@
-import { isMarket, MAX_SEARCH_RANK, normalizeTerm, type KeywordTracking, type Market, type TrackedKeyword } from "@asoreach/shared";
+import {
+	isMarket,
+	MAX_SEARCH_RANK,
+	normalizeTerm,
+	RANK_HISTORY_RANGES,
+	type KeywordTracking,
+	type Market,
+	type RankPoint,
+	type TrackedKeyword,
+} from "@asoreach/shared";
 import { Hono, type Context } from "hono";
 import type { AuthEnv } from "./auth";
 import { searchBatch } from "./crawler";
@@ -96,18 +105,19 @@ keywordTracking.get("/api/keyword-tracking/:country/:id", async (c) => {
 	]);
 	const addedTerms = new Set(added.results.map((r) => r.term));
 	const autoSince = daysAgo(AUTO_WINDOW_DAYS);
-	const terms = [...new Set([...addedTerms, ...ranks.results.filter((r) => r.date >= autoSince).map((r) => r.term)])];
-	const [scans, popularity] = await c.env.DB.batch<{ term: string; date: string; popularity: number | null }>([
+	const rankedTerms = new Set(ranks.results.filter((r) => r.date >= autoSince).map((r) => r.term));
+	const terms = [...new Set([...addedTerms, ...rankedTerms])];
+	const [scans, pooled] = await c.env.DB.batch<{ term: string; date: string; popularity: number | null; official_week: string | null }>([
 		c.env.DB.prepare(
 			"SELECT term, MAX(date) AS date FROM keyword_scans WHERE country = ? AND date >= ? AND term IN (SELECT value FROM json_each(?)) GROUP BY term",
 		).bind(app.country, autoSince, JSON.stringify(terms)),
-		c.env.DB.prepare("SELECT term, popularity FROM keyword_pool WHERE country = ? AND term IN (SELECT value FROM json_each(?))").bind(
+		c.env.DB.prepare("SELECT term, popularity, official_week FROM keyword_pool WHERE country = ? AND term IN (SELECT value FROM json_each(?))").bind(
 			app.country,
 			JSON.stringify(terms),
 		),
 	]);
 	const lastScan = new Map(scans.results.map((r) => [r.term, r.date]));
-	const popularityOf = new Map(popularity.results.map((r) => [r.term, r.popularity]));
+	const poolRow = new Map(pooled.results.map((r) => [r.term, r]));
 	const history = new Map<string, Map<string, number>>();
 	for (const r of ranks.results) history.set(r.term, (history.get(r.term) ?? new Map<string, number>()).set(r.date, r.rank));
 
@@ -118,18 +128,40 @@ keywordTracking.get("/api/keyword-tracking/:country/:id", async (c) => {
 		const previous = scannedAt ? (ranked?.get(shiftDate(scannedAt, -CHANGE_DAYS)) ?? null) : null;
 		return {
 			term,
-			popularity: popularityOf.get(term) ?? null,
+			popularity: poolRow.get(term)?.popularity ?? null,
 			rank,
 			change: rank && previous ? previous - rank : null,
 			best: ranked ? Math.min(...ranked.values()) : null,
 			scannedAt,
 			added: addedTerms.has(term),
+			pool: rankedTerms.has(term) && Boolean(poolRow.get(term)?.official_week),
 		};
 	});
 	return c.json<KeywordTracking>({
 		poolSize: pool.results[0].n,
 		keywords: keywords.toSorted((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || (b.popularity ?? 0) - (a.popularity ?? 0)),
 	});
+});
+
+keywordTracking.get("/api/keyword-tracking/:country/:id/history", async (c) => {
+	const app = await trackedApp(c);
+	if (!app) return c.json({ error: "track this app first" }, 404);
+	const days = Number(c.req.query("days"));
+	if (!RANK_HISTORY_RANGES.includes(days)) return c.json({ error: "unsupported range" }, 400);
+	const term = c.req.query("term") ?? "";
+	const since = daysAgo(days);
+	const [ranks, scans] = await c.env.DB.batch<{ date: string; rank: number }>([
+		c.env.DB.prepare("SELECT date, rank FROM keyword_ranks WHERE country = ? AND app_id = ? AND term = ? AND date >= ?").bind(
+			app.country,
+			app.appId,
+			term,
+			since,
+		),
+		c.env.DB.prepare("SELECT date FROM keyword_scans WHERE country = ? AND term = ? AND date >= ?").bind(app.country, term, since),
+	]);
+	const rankOn = new Map(ranks.results.map((r) => [r.date, r.rank]));
+	const dates = [...new Set([...scans.results, ...ranks.results].map((r) => r.date))].sort();
+	return c.json<RankPoint[]>(dates.map((date) => ({ date, rank: rankOn.get(date) ?? null })));
 });
 
 keywordTracking.post("/api/keyword-tracking/:country/:id", async (c) => {

@@ -926,3 +926,131 @@ a.chip:hover,
 .sort-button:hover {
 	color: var(--text);
 }
+
+.tracking-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+.bound-filter {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--muted);
+}
+
+.bound-filter select,
+.bound-filter input {
+	font: inherit;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	padding: 4px 6px;
+	background: var(--card);
+}
+
+.bound-filter input {
+	width: 64px;
+}
+
+.rank-button {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	padding: 2px 6px;
+	margin: -2px -6px;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.rank-button:hover {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.rank-history {
+	width: min(800px, calc(100vw - 32px));
+	border: 0;
+	border-radius: 12px;
+	padding: 24px;
+	box-shadow: 0 20px 50px rgb(0 0 0 / 0.2);
+}
+
+.rank-history::backdrop {
+	background: rgb(17 24 39 / 0.45);
+}
+
+.rank-history-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+}
+
+.rank-history-head h2 {
+	margin: 0;
+	font-size: 20px;
+}
+
+.rank-history .accent {
+	color: var(--accent);
+}
+
+.rank-chart {
+	position: relative;
+	margin-top: 16px;
+}
+
+.rank-chart svg {
+	width: 100%;
+	display: block;
+}
+
+.rank-chart .grid {
+	stroke: var(--border);
+	stroke-dasharray: 4 4;
+}
+
+.rank-chart .axis {
+	fill: var(--muted);
+	font-size: 12px;
+}
+
+.rank-chart .line {
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.rank-chart .dot {
+	fill: var(--accent);
+	stroke: var(--card);
+	stroke-width: 2;
+}
+
+.rank-chart .crosshair {
+	stroke: var(--muted);
+	stroke-width: 1;
+}
+
+.rank-tip {
+	position: absolute;
+	top: 0;
+	transform: translate(-50%, -100%);
+	white-space: nowrap;
+	background: var(--text);
+	color: var(--card);
+	font-size: 12px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	pointer-events: none;
+}
+
+.rank-empty {
+	margin: 32px 0;
+}
