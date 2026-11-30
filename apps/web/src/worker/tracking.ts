@@ -60,7 +60,9 @@ tracking.delete("/api/tracked/:country/:id", async (c) => {
 	const key = [c.get("user").id, c.req.param("country"), Number(c.req.param("id"))];
 	await c.env.DB.batch([
 		c.env.DB.prepare("DELETE FROM tracked_apps WHERE user_id = ? AND country = ? AND app_id = ?").bind(...key),
-		c.env.DB.prepare("DELETE FROM tracked_keywords WHERE user_id = ? AND country = ? AND app_id = ?").bind(...key),
+		c.env.DB.prepare(
+			"DELETE FROM tracked_keywords WHERE user_id = ?1 AND app_id = ?3 AND NOT EXISTS (SELECT 1 FROM tracked_apps WHERE user_id = ?1 AND app_id = ?3)",
+		).bind(...key),
 	]);
 	return c.json({ ok: true });
 });

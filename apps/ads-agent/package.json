@@ -6,12 +6,16 @@
 		"appium": "APPIUM_HOME=.appium appium --port 4723",
 		"setup": "APPIUM_HOME=.appium appium driver install xcuitest",
 		"start": "node --env-file=.env --import tsx src/agent.ts",
+		"ads-session": "node --import tsx src/adsSession.ts",
+		"ads-session:login": "node --import tsx src/adsSession.ts --login",
 		"typecheck": "tsc --noEmit",
 		"service:install": "./launchd/install.sh",
 		"service:uninstall": "./launchd/uninstall.sh"
 	},
 	"dependencies": {
-		"@asoreach/shared": "*"
+		"@asoreach/shared": "*",
+		"@aws-sdk/client-ssm": "^3.1179.0",
+		"playwright": "^1.65.1"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.10",

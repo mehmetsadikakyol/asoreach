@@ -1,8 +1,7 @@
-import { GetParameterCommand, PutParameterCommand, SSMClient } from "@aws-sdk/client-ssm";
+import { GetParameterCommand, SSMClient } from "@aws-sdk/client-ssm";
 import type { Market } from "@asoreach/shared";
 
 export const SESSION_PARAMETER = "/asoreach/apple-ads-session";
-const SAVE_INTERVAL_MS = 10 * 60 * 1000;
 const BATCH_SIZE = 50;
 
 const QUERY = `query getKeywordPopularitiesGql($adamId: String!, $storefronts: [String!]!, $keywordTerms: [String!]!) {
@@ -23,33 +22,17 @@ interface Session {
 export class AppleAdsSessionExpired extends Error {}
 
 const ssm = new SSMClient({});
-let session: Session | null = null;
-let savedAt = 0;
 
 async function load(): Promise<Session> {
-	if (session) return session;
 	const { Parameter } = await ssm.send(new GetParameterCommand({ Name: SESSION_PARAMETER, WithDecryption: true }));
-	session = JSON.parse(Parameter!.Value!) as Session;
-	return session;
+	return JSON.parse(Parameter!.Value!) as Session;
 }
 
-async function absorbCookies(current: Session, res: Response) {
-	let changed = false;
+function absorbCookies(current: Session, res: Response) {
 	for (const header of res.headers.getSetCookie()) {
 		const [pair] = header.split(";");
 		const eq = pair.indexOf("=");
-		const name = pair.slice(0, eq).trim();
-		const value = pair.slice(eq + 1).trim();
-		if (current.cookies[name] !== value) {
-			current.cookies[name] = value;
-			changed = true;
-		}
-	}
-	if (changed && Date.now() - savedAt > SAVE_INTERVAL_MS) {
-		await ssm.send(
-			new PutParameterCommand({ Name: SESSION_PARAMETER, Value: JSON.stringify(current), Type: "SecureString", Overwrite: true }),
-		);
-		savedAt = Date.now();
+		current.cookies[pair.slice(0, eq).trim()] = pair.slice(eq + 1).trim();
 	}
 }
 
@@ -72,12 +55,10 @@ async function fetchBatch(current: Session, terms: string[], country: Market) {
 			query: QUERY,
 		}),
 	});
-	if (res.status === 401 || res.status === 403 || (res.status >= 300 && res.status < 400)) {
-		session = null;
+	if (res.status === 401 || res.status === 403 || (res.status >= 300 && res.status < 400))
 		throw new AppleAdsSessionExpired(`Apple Ads session rejected (${res.status})`);
-	}
 	if (!res.ok) throw new Error(`Apple Ads ${res.status}`);
-	await absorbCookies(current, res);
+	absorbCookies(current, res);
 
 	const body = (await res.json()) as {
 		data?: { recommendationV2: { getKeywordPopularities: { name: string; popularity: number }[] } };

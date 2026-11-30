@@ -19,7 +19,7 @@ const DAY_MS = 86_400_000;
 const shiftDate = (date: string, days: number) => new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
 
 async function recordScans(env: Env, country: Market, date: string, found: Record<string, number[] | null>) {
-	const { results } = await env.DB.prepare("SELECT DISTINCT app_id FROM tracked_apps WHERE country = ?").bind(country).all<{ app_id: number }>();
+	const { results } = await env.DB.prepare("SELECT DISTINCT app_id FROM tracked_apps").all<{ app_id: number }>();
 	const tracked = new Set(results.map((r) => r.app_id));
 	const scanned = Object.entries(found).flatMap(([term, ids]) => (ids ? [{ term, ids: ids.slice(0, MAX_SEARCH_RANK) }] : []));
 	const ranks = scanned.flatMap(({ term, ids }) => ids.flatMap((id, i) => (tracked.has(id) ? [[id, term, i + 1]] : [])));
@@ -36,7 +36,7 @@ async function recordScans(env: Env, country: Market, date: string, found: Recor
 export async function scanKeywordRanks(env: Env) {
 	const date = daysAgo(0);
 	const { results } = await env.DB.prepare(
-		`WITH markets AS (SELECT DISTINCT country FROM tracked_apps),
+		`WITH markets AS (SELECT country FROM tracked_apps UNION SELECT country FROM tracked_keywords),
 		wanted AS (
 			SELECT country, term, 0 AS priority FROM tracked_keywords
 			UNION ALL SELECT country, term, 1 FROM keyword_ranks WHERE date >= ?2
@@ -74,8 +74,8 @@ async function trackedApp(c: Context<AuthEnv>) {
 	const country = c.req.param("country") ?? "";
 	const appId = Number(c.req.param("id"));
 	if (!isMarket(country) || !Number.isInteger(appId)) return null;
-	const row = await c.env.DB.prepare("SELECT 1 FROM tracked_apps WHERE user_id = ? AND country = ? AND app_id = ?")
-		.bind(c.get("user").id, country, appId)
+	const row = await c.env.DB.prepare("SELECT 1 FROM tracked_apps WHERE user_id = ? AND app_id = ?")
+		.bind(c.get("user").id, appId)
 		.first();
 	return row ? { country, appId } : null;
 }

@@ -1,10 +1,10 @@
-import { MAX_SEARCH_RANK, type KeywordTracking as KeywordTrackingData, type Market, type TrackedApp, type TrackedKeyword } from "@asoreach/shared";
+import { isMarket, MAX_SEARCH_RANK, type KeywordTracking as KeywordTrackingData, type Market, type TrackedApp, type TrackedKeyword } from "@asoreach/shared";
 import { useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useApi } from "../api";
-import { countryName, flag } from "../country";
+import { countryName, flag, MARKET_OPTIONS } from "../country";
 
-const appKey = (app: TrackedApp) => `${app.country}:${app.app.id}`;
+type SortKey = "popularity" | "rank";
 
 export default function KeywordTracking() {
 	const [params, setParams] = useSearchParams();
@@ -13,7 +13,10 @@ export default function KeywordTracking() {
 	if (error) return <p className="error">{error}</p>;
 	if (!apps) return <p className="muted">Loading…</p>;
 
-	const selected = apps.find((app) => appKey(app) === params.get("app")) ?? apps[0];
+	const selected = apps.find((app) => String(app.app.id) === params.get("app")) ?? apps[0];
+	const requested = params.get("country") ?? "";
+	const country: Market = isMarket(requested) ? requested : (selected?.country ?? "us");
+	const uniqueApps = apps.filter((app, i) => apps.findIndex((other) => other.app.id === app.app.id) === i);
 
 	return (
 		<section>
@@ -31,18 +34,30 @@ export default function KeywordTracking() {
 				<>
 					<div className="card tracking-app">
 						<img src={selected.app.icon} alt="" className="icon-sm" />
-						<select className="select" value={appKey(selected)} onChange={(e) => setParams({ app: e.target.value })} aria-label="App">
-							{apps.map((app) => (
-								<option key={appKey(app)} value={appKey(app)}>
-									{flag(app.country)} {app.app.name}
+						<select className="select" value={selected.app.id} onChange={(e) => setParams({ app: e.target.value })} aria-label="App">
+							{uniqueApps.map((app) => (
+								<option key={app.app.id} value={app.app.id}>
+									{app.app.name}
 								</option>
 							))}
 						</select>
-						<span className="muted">
-							{countryName(selected.country)} App Store · <Link to={`/app/${selected.country}/${selected.app.id}`}>App details</Link>
-						</span>
+						<select
+							className="select"
+							value={country}
+							onChange={(e) => setParams({ app: String(selected.app.id), country: e.target.value })}
+							aria-label="Country"
+						>
+							{MARKET_OPTIONS.map((market) => (
+								<option key={market} value={market}>
+									{flag(market)} {countryName(market)}
+								</option>
+							))}
+						</select>
+						<Link to={`/app/${country}/${selected.app.id}`} className="muted">
+							App details
+						</Link>
 					</div>
-					<AppKeywords key={appKey(selected)} country={selected.country} appId={selected.app.id} />
+					<AppKeywords key={`${country}:${selected.app.id}`} country={country} appId={selected.app.id} />
 				</>
 			)}
 		</section>
@@ -53,6 +68,7 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 	const [version, setVersion] = useState(0);
 	const [error, setError] = useState<string | null>(null);
 	const [adding, setAdding] = useState(false);
+	const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "rank", dir: 1 });
 	const base = `/api/keyword-tracking/${country}/${appId}`;
 	const { data, loading } = useApi<KeywordTrackingData>(`${base}?v=${version}`);
 	const reload = () => setVersion((v) => v + 1);
@@ -73,6 +89,20 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 
 	const remove = (term: string) => fetch(`${base}/${encodeURIComponent(term)}`, { method: "DELETE" }).then(reload);
 
+	const toggleSort = (key: SortKey) => setSort((s) => ({ key, dir: s.key === key ? (-s.dir as 1 | -1) : key === "rank" ? 1 : -1 }));
+	const keywords = [...(data?.keywords ?? [])].sort((a, b) => {
+		const x = a[sort.key];
+		const y = b[sort.key];
+		return x === null || y === null ? Number(x === null) - Number(y === null) : (x - y) * sort.dir;
+	});
+	const sortHeader = (key: SortKey, label: string) => (
+		<th aria-sort={sort.key === key ? (sort.dir === 1 ? "ascending" : "descending") : undefined}>
+			<button className="sort-button" onClick={() => toggleSort(key)}>
+				{label} {sort.key === key && (sort.dir === 1 ? "▲" : "▼")}
+			</button>
+		</th>
+	);
+
 	return (
 		<div className="card">
 			<form onSubmit={add} className="searchbar add-app">
@@ -89,21 +119,21 @@ function AppKeywords({ country, appId }: { country: Market; appId: number }) {
 			{loading && !data ? (
 				<p className="muted">Loading…</p>
 			) : data?.keywords.length === 0 ? (
-				<p className="muted">No keywords yet. Add one above, or wait for this week's pool scan to find the ones this app ranks for.</p>
+				<p className="muted">No keywords yet in {countryName(country)}. Add one above, or wait for this week's pool scan to find the ones this app ranks for.</p>
 			) : (
 				<table className="table">
 					<thead>
 						<tr>
 							<th>Keyword</th>
-							<th>Popularity</th>
-							<th>Rank</th>
+							{sortHeader("popularity", "Popularity")}
+							{sortHeader("rank", "Rank")}
 							<th>7-day change</th>
 							<th>Best (30 days)</th>
 							<th />
 						</tr>
 					</thead>
 					<tbody>
-						{data?.keywords.map((keyword) => (
+						{keywords.map((keyword) => (
 							<tr key={keyword.term}>
 								<td>
 									<Link to={`/keywords?${new URLSearchParams({ term: keyword.term, country })}`}>{keyword.term}</Link>

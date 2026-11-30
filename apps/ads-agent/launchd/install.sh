@@ -31,6 +31,7 @@ write_plist() {
 </plist>
 EOF
 	launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+	while launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1; do sleep 1; done
 	launchctl bootstrap "gui/$(id -u)" "$LAUNCH_AGENTS/$label.plist"
 	echo "loaded $label"
 }
@@ -41,4 +42,8 @@ write_plist com.asoreach.appium \
 
 write_plist com.asoreach.ads-agent \
 	"<string>/usr/bin/caffeinate</string><string>-is</string><string>$NODE</string><string>--env-file=.env</string><string>--import</string><string>tsx</string><string>src/agent.ts</string>" \
+	""
+
+write_plist com.asoreach.ads-session \
+	"<string>$NODE</string><string>--import</string><string>tsx</string><string>src/adsSession.ts</string>" \
 	""
