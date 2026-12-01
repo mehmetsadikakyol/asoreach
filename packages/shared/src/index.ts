@@ -261,6 +261,22 @@ export interface AdShare {
 	top: number;
 }
 
+export interface AppAdKeyword {
+	term: string;
+	popularity: number | null;
+	scans7d: number;
+	scans30d: number;
+	week: AdShare;
+	month: AdShare;
+	lastSeen: number;
+}
+
+export interface AppSearchAds {
+	country: Market;
+	scannedKeywords: number;
+	keywords: AppAdKeyword[];
+}
+
 export interface Bidder {
 	appId: number;
 	name: string;

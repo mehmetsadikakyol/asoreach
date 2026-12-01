@@ -13,6 +13,7 @@ import {
 } from "@asoreach/shared";
 import { Hono } from "hono";
 import ads from "./ads";
+import searchAds from "./searchAds";
 import estimates, { chartStandings, fillMissingMarkets, ingestCharts } from "./estimates";
 import ratings from "./ratings";
 import tracking from "./tracking";
@@ -158,6 +159,7 @@ app.route("/", ads);
 app.route("/", estimates);
 app.route("/", ratings);
 app.route("/", keywordTracking);
+app.route("/", searchAds);
 
 export default {
 	fetch: app.fetch,

@@ -10,7 +10,7 @@ const NAV = [
 	{ to: "/charts/free", label: "Top Free", ready: true },
 	{ to: "/charts/grossing", label: "Top Grossing", ready: true },
 	{ to: "/tracking", label: "Keyword Tracking", ready: true },
-	{ to: "/search-ads", label: "Search Ads", ready: false },
+	{ to: "/search-ads", label: "Search Ads", ready: true },
 ];
 
 export default function Layout() {

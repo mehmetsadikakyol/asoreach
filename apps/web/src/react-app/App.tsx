@@ -8,6 +8,7 @@ import KeywordTracking from "./pages/KeywordTracking";
 import Login from "./pages/Login";
 import MyApps from "./pages/MyApps";
 import Reset from "./pages/Reset";
+import SearchAds from "./pages/SearchAds";
 
 export default function App() {
 	const { user, refresh, logout } = useSession();
@@ -33,6 +34,7 @@ export default function App() {
 					<Route path="app/:country/:id" element={<AppPage />} />
 					<Route path="charts/:chart" element={<Charts />} />
 					<Route path="tracking" element={<KeywordTracking />} />
+					<Route path="search-ads" element={<SearchAds />} />
 					<Route path="*" element={<Navigate to="/" replace />} />
 				</Route>
 			</Routes>

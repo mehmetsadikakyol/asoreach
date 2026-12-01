@@ -1,4 +1,5 @@
 import {
+	AD_TRACKING_COUNTRIES,
 	isMarket,
 	MAX_SEARCH_RANK,
 	normalizeTerm,
@@ -179,6 +180,13 @@ keywordTracking.post("/api/keyword-tracking/:country/:id", async (c) => {
 		.bind(userId, app.country, app.appId, term, Date.now())
 		.run();
 	await addToPool(c.env, app.country, term);
+	if (AD_TRACKING_COUNTRIES.includes(app.country))
+		await c.env.DB.prepare(
+			`INSERT INTO ad_keywords (term, country, created_at, last_viewed_at, requested_at) VALUES (?1, ?2, ?3, ?3, ?3)
+			ON CONFLICT (term, country) DO UPDATE SET last_viewed_at = excluded.last_viewed_at`,
+		)
+			.bind(term, app.country, Date.now())
+			.run();
 	await Promise.all([
 		getPopularity(c.env, [term], app.country),
 		searchBatch(c.env, [term], app.country).then((found) => recordScans(c.env, app.country, daysAgo(0), found)),
